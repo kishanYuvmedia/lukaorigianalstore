@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101A32">
+</head>
+<body>
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>   
+<style>
+        /* CSS Variables & Reset */
+        :root {
+            --gold: #D4AF37;
+            --saffron: #FF9933;
+            --royal-blue: #0B192C;
+            --crimson: #800000;
+            --whatsapp: #25D366;
+            --white: #ffffff;
+            --light-bg: #F8F5F0;
+            --text-dark: #1a1a1a;
+            --text-light: #555;
+            --shadow: 0 8px 24px rgba(0,0,0,0.08);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1fb355;
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--saffron));
+            color: var(--royal-blue);
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--royal-blue);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--royal-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: var(--crimson);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .announcement-bar .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .announcement-bar .btn {
+            padding: 5px 15px;
+            font-size: 0.8rem;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--royal-blue);
+        }
+
+        .logo i {
+            color: var(--gold);
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.85rem;
+        }
+
+        .header-contact i {
+            color: var(--gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--royal-blue);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #0b192c;
+            background-image: url("https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/background.webp");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            position: relative;
+            isolation: isolate;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(8,15,31,.82), rgba(10,20,39,.48), rgba(8,15,31,.76));
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: white !important;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Problem Solution */
+        .problem-solution {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+
+        .problem-card {
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            padding: 30px 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--gold);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .problem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--royal-blue);
+        }
+
+        .problem-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .bottom-tagline {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--crimson);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 1px dashed var(--gold);
+        }
+
+        /* Shop by Rashi */
+        .shop-rashi {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+
+        .rashi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .rashi-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .rashi-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .rashi-card .rashi-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .rashi-card h4 {
+            font-size: 1rem;
+            color: var(--royal-blue);
+            margin-bottom: 4px;
+        }
+
+        .rashi-card p {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Gemstones & Spiritual */
+        .gemstones {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .gem-category {
+            margin-bottom: 50px;
+        }
+
+        .gem-category h3 {
+            font-size: 1.5rem;
+            color: var(--royal-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gem-category h3 i {
+            color: var(--gold);
+        }
+
+        .gem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .gem-card {
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .gem-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .gem-card .gem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .gem-card h4 {
+            font-size: 1rem;
+            color: var(--royal-blue);
+        }
+
+        .gem-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Heritage Section */
+        .heritage {
+            padding: 80px 0;
+            background: var(--royal-blue);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heritage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" fill="rgba(212,175,55,0.05)"/></svg>') repeat;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .heritage .section-title {
+            color: var(--gold);
+        }
+
+        .heritage .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .heritage-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .heritage-image {
+            flex: 1 1 420px;
+            position: relative;
+        }
+
+        .heritage-image img {
+            width: 100%;
+            border-radius: 50%;
+            border: 6px solid var(--gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            filter: grayscale(30%) sepia(20%);
+            transition: filter 0.5s;
+        }
+
+        .heritage-image img:hover {
+            filter: grayscale(0%) sepia(0%);
+        }
+
+        .heritage-text {
+            flex: 1 1 400px;
+        }
+
+        .heritage-text h3 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        .heritage-text p {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .heritage-caption {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        .badge-card {
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s;
+        }
+
+        .badge-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .badge-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .badge-card h4 {
+            font-size: 1.05rem;
+            color: var(--royal-blue);
+        }
+
+        /* Lead Form */
+        .lead-form {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(255,153,51,0.1));
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--gold);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: var(--royal-blue);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-container > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--royal-blue);
+            color: rgba(255,255,255,0.8);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--royal-blue);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .header-contact {
+                display: none;
+            }
+            .heritage-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 25px;
+            }
+            .announcement-bar .container {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Premium devotional gemstone experience */
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        :root { --gold: #D8B45A; --saffron: #E7A34A; --royal-blue: #101A32; --crimson: #65152A; --light-bg: #FBF7EF; --shadow: 0 16px 38px rgba(16,26,50,.12); --border-radius: 18px; }
+        body { background: #FBF8F1; }
+        .announcement-bar { background: linear-gradient(110deg,#5c1025,#811f35,#5c1025); }
+        .header { border-bottom: 1px solid rgba(216,180,90,.35); backdrop-filter: blur(12px); }
+        .logo { letter-spacing: .2px; }
+        .logo > i { filter: drop-shadow(0 0 8px rgba(216,180,90,.25)); }
+        .hero {
+            overflow: hidden;
+            background-color: #0b192c;
+            background-image: url("https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/background.webp");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        .hero::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background: radial-gradient(circle at 50% 35%,rgba(216,180,90,.18),transparent 45%), repeating-linear-gradient(45deg,transparent 0 48px,rgba(216,180,90,.035) 49px 50px); animation: sacredGlow 9s ease-in-out infinite alternate; }
+        .hero::after { z-index:-1; }
+        .hero-content { position:relative; z-index:1; animation: riseIn .9s ease both; }
+        .hero-badge { backdrop-filter: blur(8px); box-shadow: 0 0 25px rgba(216,180,90,.12); }
+        .btn { position:relative; overflow:hidden; }
+        .btn::after { content:""; position:absolute; top:-40%; left:-70%; width:40%; height:180%; background:rgba(255,255,255,.28); transform:rotate(25deg); transition:left .55s ease; }
+        .btn:hover::after { left:140%; }
+        .btn-gold { background:linear-gradient(135deg,#f4d98b,#c79a37 55%,#f2d27a); }
+        .section-title { letter-spacing:-.6px; }
+        .section-title::after { content:""; display:block; width:74px; height:3px; border-radius:9px; margin:15px auto 0; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+        .problem-card,.rashi-card,.gem-card,.badge-card { position:relative; overflow:hidden; border:1px solid rgba(216,180,90,.28); box-shadow:0 7px 22px rgba(16,26,50,.045); }
+        .problem-card::before,.rashi-card::before,.gem-card::before,.badge-card::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(135deg,rgba(255,255,255,.8),transparent 38%); opacity:.65; }
+        .problem-card:hover,.rashi-card:hover,.gem-card:hover,.badge-card:hover { transform:translateY(-8px); box-shadow:0 18px 38px rgba(16,26,50,.13); border-color:var(--gold); }
+        .rashi-card { border-radius:18px; }
+        .rashi-card .rashi-icon { color:var(--crimson); }
+        .gem-category h3 { padding-bottom:12px; border-bottom:1px solid rgba(216,180,90,.35); }
+        .gem-card { padding:0 0 22px; border-radius:18px; background:linear-gradient(145deg,#fff,#f8f1e4); transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease; }
+        .gem-card .gem-photo { height:190px; width:100%; object-fit:contain; padding:15px; background:radial-gradient(circle,rgba(216,180,90,.12),rgba(255,255,255,.9) 68%); border-bottom:1px solid rgba(216,180,90,.2); transition:transform .5s ease,filter .5s ease; }
+        .gem-card:hover .gem-photo { transform:scale(1.055); filter:saturate(1.12); }
+        .gem-card h4 { margin:16px 12px 2px; }
+        .gem-card p { margin:0 12px; }
+        .gem-card .gem-label { display:inline-block; margin-top:10px; padding:4px 12px; border-radius:30px; color:#7b5b17; background:rgba(216,180,90,.15); border:1px solid rgba(216,180,90,.3); font-size:.72rem; font-weight:600; letter-spacing:.3px; }
+        .heritage { background:radial-gradient(circle at 15% 10%,rgba(216,180,90,.13),transparent 30%),linear-gradient(135deg,#101a32,#172746 60%,#351425); }
+        .heritage-image img { border:2px solid var(--gold); }
+        .form-container { border:1px solid rgba(216,180,90,.35); box-shadow:0 22px 60px rgba(16,26,50,.12); }
+        .footer { background:linear-gradient(135deg,#0b1428,#182642); border-top:3px solid var(--gold); }
+        .footer-social a { border:1px solid rgba(216,180,90,.25); }
+        .footer-social a:hover { transform:translateY(-4px); }
+        .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+        .reveal.is-visible { opacity:1; transform:translateY(0); }
+        @keyframes riseIn { from {opacity:0;transform:translateY(24px)} to {opacity:1;transform:translateY(0)} }
+        @keyframes sacredGlow { from {opacity:.45;transform:scale(1)} to {opacity:1;transform:scale(1.04)} }
+
+        /* Rashi-specific artwork: each sign uses its matching uploaded image */
+        .rashi-card { padding: 0 0 20px; overflow: hidden; background: linear-gradient(145deg,#fffdf8,#f6eedf); }
+        .rashi-card .rashi-photo {
+            display:block; width:100%; height:155px; object-fit:contain; padding:12px;
+            background: radial-gradient(circle at 50% 45%,rgba(216,180,90,.18),rgba(255,255,255,.94) 70%);
+            border-bottom:1px solid rgba(216,180,90,.28);
+            transition:transform .45s ease, filter .45s ease;
+        }
+        .rashi-card:hover .rashi-photo { transform:scale(1.06); filter:saturate(1.12); }
+        .rashi-card h4 { margin:15px 8px 5px; position:relative; z-index:1; }
+        .rashi-card p { margin:0 8px; position:relative; z-index:1; }
+        @media(max-width:600px) { .rashi-card .rashi-photo { height:135px; } }
+
+        /* Gold-highlighted, seamless left-to-right looping marquee */
+        .ratna-marquee {
+            position: relative;
+            z-index: 900;
+            width: 100%;
+            overflow: hidden;
+            padding: 12px 0;
+            color: #fff4c6;
+            background: linear-gradient(100deg, #4c1023 0%, #7b1f35 35%, #4c1023 70%, #7b1f35 100%);
+            border-top: 1px solid rgba(216,180,90,.8);
+            border-bottom: 2px solid #d8b45a;
+            box-shadow: 0 5px 18px rgba(16,26,50,.16), inset 0 0 18px rgba(216,180,90,.12);
+        }
+        .ratna-marquee::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(255,221,128,.16), transparent 20%, transparent 80%, rgba(255,221,128,.16));
+        }
+        .ratna-marquee-track {
+            display: flex;
+            width: max-content;
+            align-items: center;
+            animation: ratnaMarqueeRTL 32s linear infinite;
+            will-change: transform;
+        }
+        .ratna-marquee-message {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: 0 3.5rem;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            font-weight: 700;
+            letter-spacing: .15px;
+            text-shadow: 0 0 8px rgba(255,215,100,.55), 0 1px 2px rgba(0,0,0,.5);
+        }
+        .buttontopwhatsapp{
+            display: flex; 
+            gap: 10px;
+        }
+        .ratna-marquee:hover .ratna-marquee-track { animation-play-state: paused; }
+        @keyframes ratnaMarqueeRTL {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @media (max-width: 600px) {
+            .ratna-marquee { padding: 10px 0; }
+            .ratna-marquee-message { font-size: .9rem; padding: 0 2rem; }
+            .ratna-marquee-track { animation-duration: 26s; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ratna-marquee-track { animation: none; transform: none; }
+            .ratna-marquee { overflow-x: auto; }
+        }
+
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } .reveal { opacity:1; transform:none; } }
+        @media(max-width:600px) { .gem-card .gem-photo {height:165px} .hero {min-height:75vh} .hero h1 {line-height:1.25} }
+
+
+        /* Mobile layout: show Rashi and Ratna cards two per row */
+        @media (max-width: 600px) {
+            .rashi-grid,
+            .gem-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .rashi-card {
+                min-width: 0;
+                padding-bottom: 14px;
+            }
+
+            .rashi-card .rashi-photo {
+                height: 112px;
+                padding: 8px;
+            }
+
+            .rashi-card h4 {
+                font-size: .9rem;
+                line-height: 1.4;
+                margin: 11px 5px 4px;
+            }
+
+            .rashi-card p {
+                font-size: .72rem;
+                line-height: 1.4;
+                margin: 0 5px;
+                overflow-wrap: anywhere;
+            }
+
+            .gem-card {
+                min-width: 0;
+            }
+
+            .gem-card .gem-photo {
+                height: 130px;
+                padding: 10px;
+            }
+
+            .gem-card h4 {
+                font-size: .92rem;
+                line-height: 1.4;
+            }
+
+            .gem-card p {
+                font-size: .78rem;
+            }
+
+            .gem-card .gem-label {
+                font-size: .64rem;
+                padding: 4px 8px;
+            }
+            .buttontopwhatsapp{
+                width: 100%;
+            }
+        }
+
+    
+        /* Clickable Rashi and gemstone cards redirect to the consultation form */
+        .rashi-card[data-consultation-card],
+        .gem-card[data-consultation-card] { cursor: pointer; }
+        .rashi-card[data-consultation-card]:focus-visible,
+        .gem-card[data-consultation-card]:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+    
+        .rashi-card, .gem-card { cursor: pointer; }
+        .rashi-card:focus-visible, .gem-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+
+        /* Responsive safety fixes for mobile browsers and WordPress theme overrides */
+        html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+        *, *::before, *::after { box-sizing: border-box; }
+        img, video, iframe, input, select, textarea { max-width: 100%; }
+        .container { width: 100%; }
+        .rashi-grid, .gem-grid { min-width: 0; }
+        @media screen and (max-width: 768px) {
+            .container { padding-left: 16px !important; padding-right: 16px !important; }
+            .shop-rashi, .gemstones { padding-top: 44px !important; padding-bottom: 44px !important; }
+            .section-title { font-size: clamp(1.45rem, 5.5vw, 1.8rem) !important; line-height: 1.3 !important; }
+            .section-subtitle { font-size: .95rem !important; margin-bottom: 1.5rem !important; }
+            .rashi-grid, .gem-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+                width: 100% !important;
+            }
+            .rashi-grid > *, .gem-grid > * { min-width: 0 !important; width: 100% !important; }
+            .rashi-card, .gem-card { overflow: hidden; overflow-wrap: anywhere; }
+            .hero { min-height: 620px; background-position: center center !important; }
+            .hero-content { width: 100%; padding-left: 16px !important; padding-right: 16px !important; }
+            .hero h1 { font-size: clamp(1.8rem, 7vw, 2.4rem) !important; overflow-wrap: anywhere; }
+            .hero p { font-size: .98rem !important; }
+            .header .container { gap: 10px; }
+            .logo { max-width: calc(100% - 60px); font-size: 1rem; }
+            .logo img { max-width: 200px; height: auto; }
+            .mobile-menu-btn { flex-shrink: 0; }
+            .form-container { width: 100%; max-width: 100%; padding: 18px !important; }
+            .form-container input, .form-container select, .form-container textarea, .form-container button { width: 100%; min-width: 0; }
+            .footer .container { width: 100%; }
+            .buttontopwhatsapp { flex-wrap: wrap; justify-content: center; }
+            .buttontopwhatsapp .btn { width: auto !important; }
+        }
+        @media screen and (max-width: 380px) {
+            .container { padding-left: 12px !important; padding-right: 12px !important; }
+            .rashi-grid, .gem-grid { gap: 8px !important; }
+            .rashi-card .rashi-photo { height: 100px !important; padding: 5px !important; }
+            .gem-card .gem-photo { height: 112px !important; padding: 6px !important; }
+            .rashi-card h4, .gem-card h4 { font-size: .82rem !important; }
+            .rashi-card p, .gem-card p { font-size: .7rem !important; }
+            .gem-card .gem-label { font-size: .6rem !important; padding: 3px 6px !important; }
+        }
+
+    </style>
+    <style id="jr-galaxy-css">
+/* ---------- Section + tokens ---------- */
+.jr-galaxy{
+  --jr-navy:#070B1D; --jr-royal:#101A32; --jr-violet:#44216B;
+  --jr-magenta:#7B2CBF; --jr-gold:#D8B45A;
+  --jr-stage:min(92vw,680px);
+  --jr-badge:clamp(38px,calc(var(--jr-stage)*.092),66px);
+  --jr-logo-size:calc(var(--jr-stage)*.24);
+  --jr-inner-size:calc(var(--jr-stage)*.42);
+  --jr-middle-size:calc(var(--jr-stage)*.66);
+  --jr-outer-size:calc(var(--jr-stage) - var(--jr-badge));
+  --jr-inner-speed:18s; --jr-middle-speed:28s; --jr-outer-speed:40s;
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:750px; padding:72px 16px 64px; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center;
+  color:#F4EEDD; text-align:center;
+  font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(60% 50% at 18% 22%,rgba(123,44,191,.34),transparent 70%),
+    radial-gradient(55% 45% at 84% 72%,rgba(68,33,107,.6),transparent 70%),
+    radial-gradient(40% 36% at 50% 56%,rgba(216,180,90,.13),transparent 70%),
+    linear-gradient(180deg,var(--jr-navy),var(--jr-royal) 55%,var(--jr-navy));
+}
+.jr-galaxy *,.jr-galaxy *::before,.jr-galaxy *::after{box-sizing:border-box}
+
+/* ---------- Background: dust + stars ---------- */
+.jr-galaxy-dust{
+  position:absolute; inset:0; z-index:-1; opacity:.5; pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 90px 85px,rgba(255,255,255,.8),transparent),
+    radial-gradient(1.5px 1.5px at 150px 20px,var(--jr-gold),transparent);
+  background-size:180px 140px;
+}
+.jr-galaxy-stars{position:absolute; inset:0; z-index:-1; pointer-events:none}
+.jr-galaxy-star{
+  position:absolute; left:var(--x); top:var(--y);
+  width:var(--s); height:var(--s); border-radius:50%;
+  background:#fff; opacity:.3;
+}
+.jr-galaxy-star.is-big{background:#FFF3C9; box-shadow:0 0 8px 2px rgba(216,180,90,.7)}
+.jr-galaxy-ready .jr-galaxy-star{animation:jr-galaxy-twinkle var(--t) ease-in-out var(--d) infinite}
+
+/* ---------- Text ---------- */
+.jr-galaxy-title{
+  margin:0; max-width:18em;
+  font:600 clamp(1.9rem,4.6vw,3.4rem)/1.1 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.01em; color:#F7E9BE;
+  text-shadow:0 0 28px rgba(216,180,90,.35);
+}
+.jr-galaxy-sub{margin:14px 0 0; max-width:34em; font-size:clamp(1rem,2.2vw,1.2rem); line-height:1.7; color:#CFC7E6}
+.jr-galaxy-caption{margin:18px 0 0; font-size:.95rem; color:#BFB48C}
+
+/* ---------- Stage ---------- */
+.jr-galaxy-stage{position:relative; width:var(--jr-stage); aspect-ratio:1; margin:28px auto 8px; flex:none}
+
+/* Sun aura + pedestal + logo (all stationary) */
+.jr-galaxy-sun{
+  position:absolute; left:50%; top:50%; width:56%; aspect-ratio:1; translate:-50% -50%;
+  border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(255,214,120,.55) 0%,rgba(216,180,90,.22) 35%,transparent 68%);
+}
+.jr-galaxy-ready .jr-galaxy-sun{animation:jr-galaxy-breathe 6s ease-in-out infinite}
+.jr-galaxy-pedestal{
+  position:absolute; left:50%; top:50%; width:calc(var(--jr-logo-size)*1.18); aspect-ratio:1;
+  translate:-50% -50%; border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.14),rgba(16,26,50,.8) 70%);
+  border:1px solid rgba(216,180,90,.55);
+  box-shadow:0 0 34px rgba(216,180,90,.45),inset 0 0 22px rgba(216,180,90,.18);
+  backdrop-filter:blur(3px);
+}
+.jr-galaxy-logo{
+  position:absolute; left:50%; top:50%; z-index:5;
+  width:var(--jr-logo-size); height:var(--jr-logo-size); translate:-50% -50%;
+  object-fit:contain; filter:drop-shadow(0 0 12px rgba(216,180,90,.6));
+}
+
+/* ---------- Orbits ---------- */
+.jr-galaxy-orbit{
+  position:absolute; inset:0; margin:auto; border-radius:50%;
+  width:var(--jr-size); height:var(--jr-size);
+  transform-origin:center center; pointer-events:none;
+}
+.jr-galaxy-orbit::before{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  border:1px solid var(--jr-ring); box-shadow:0 0 14px var(--jr-ring-glow),inset 0 0 14px var(--jr-ring-glow);
+}
+.jr-galaxy-orbit-inner {--jr-size:var(--jr-inner-size);  --jr-dur:var(--jr-inner-speed);  --jr-dir:normal;  --jr-inv:reverse; --jr-ring:rgba(216,180,90,.5);  --jr-ring-glow:rgba(216,180,90,.12); z-index:2}
+.jr-galaxy-orbit-middle{--jr-size:var(--jr-middle-size); --jr-dur:var(--jr-middle-speed); --jr-dir:reverse; --jr-inv:normal;  --jr-ring:rgba(140,120,255,.45); --jr-ring-glow:rgba(123,44,191,.16); z-index:3}
+.jr-galaxy-orbit-outer {--jr-size:var(--jr-outer-size);  --jr-dur:var(--jr-outer-speed);  --jr-dir:normal;  --jr-inv:reverse; --jr-ring:rgba(216,180,90,.38); --jr-ring-glow:rgba(100,140,255,.1); z-index:4}
+.jr-galaxy-ready .jr-galaxy-orbit{animation:jr-galaxy-spin var(--jr-dur) linear infinite var(--jr-dir)}
+/* Counter-rotation keeps badges and planets upright */
+.jr-galaxy-ready .jr-galaxy-upright{animation:jr-galaxy-spin var(--jr-dur) linear infinite var(--jr-inv)}
+.jr-galaxy-orbit.is-paused,.jr-galaxy-orbit.is-paused *{animation-play-state:paused}
+.jr-galaxy-orbit.is-active{z-index:10}
+
+/* Anything placed on an orbit: angle --a (0deg = 3 o'clock, clockwise) */
+.jr-galaxy-slot{
+  position:absolute; width:0; height:0; z-index:1;
+  left:calc(50% + 50% * cos(var(--a)));
+  top:calc(50% + 50% * sin(var(--a)));
+}
+.jr-galaxy-upright{
+  position:absolute; left:0; top:0; translate:-50% -50%;
+  width:var(--jr-badge); height:var(--jr-badge); transform-origin:center;
+}
+
+/* Zodiac badge */
+.jr-galaxy-badge{
+  all:unset; box-sizing:border-box; cursor:pointer; pointer-events:auto;
+  display:flex; align-items:center; justify-content:center;
+  width:100%; height:100%; border-radius:50%;
+  font:400 calc(var(--jr-badge)*.56)/1 "Segoe UI Symbol","Noto Sans Symbols","Noto Sans Symbols 2","DejaVu Sans",serif;
+  color:var(--c); text-shadow:0 0 10px var(--c);
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.2),rgba(16,26,50,.88) 68%);
+  border:1px solid rgba(216,180,90,.85);
+  box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 8px color-mix(in srgb,var(--c) 25%,transparent);
+  backdrop-filter:blur(2px);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.jr-galaxy-badge:hover,.jr-galaxy-badge:focus-visible{
+  transform:scale(1.2);
+  box-shadow:0 0 24px var(--c),inset 0 0 10px color-mix(in srgb,var(--c) 45%,transparent);
+}
+.jr-galaxy-badge:focus-visible{outline:2px solid #fff; outline-offset:3px}
+.jr-galaxy-tip{
+  position:absolute; left:50%; top:calc(100% + 10px); translate:-50% 0; z-index:20;
+  padding:5px 10px; border-radius:999px; white-space:nowrap; pointer-events:none;
+  font-size:.78rem; line-height:1.3; color:#F7E9BE;
+  background:rgba(7,11,29,.92); border:1px solid rgba(216,180,90,.6);
+  opacity:0; transition:opacity .2s;
+}
+.jr-galaxy-badge:hover + .jr-galaxy-tip,.jr-galaxy-badge:focus-visible + .jr-galaxy-tip{opacity:1}
+
+/* Decorative planets + luminous dots (never share an angle with a badge) */
+.jr-galaxy-planet{
+  position:absolute; left:0; top:0; translate:-50% -50%;
+  width:calc(var(--jr-badge)*.3); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,var(--p1),var(--p2) 70%);
+  box-shadow:inset -3px -3px 6px rgba(0,0,0,.45),0 0 10px var(--p2);
+}
+.jr-galaxy-planet.has-ring::after{
+  content:""; position:absolute; left:-55%; right:-55%; top:38%; height:24%;
+  border:2px solid rgba(216,180,90,.75); border-radius:50%; transform:rotate(-18deg);
+}
+.jr-galaxy-dot{
+  position:absolute; left:0; top:0; translate:-50% -50%; width:4px; height:4px; border-radius:50%;
+  background:#FFF3C9; box-shadow:0 0 8px 2px rgba(216,180,90,.85);
+}
+
+/* ---------- CTA ---------- */
+.jr-galaxy-cta{
+  display:inline-block; margin-top:24px; padding:14px 34px; border-radius:999px;
+  font:500 1.05rem/1 "Noto Sans Devanagari",sans-serif; color:#1a1230; text-decoration:none;
+  background:linear-gradient(135deg,#F3DC96,var(--jr-gold) 55%,#B98F34);
+  box-shadow:0 6px 26px rgba(216,180,90,.4); transition:transform .2s,box-shadow .2s;
+}
+.jr-galaxy-cta:hover{transform:translateY(-2px); box-shadow:0 10px 32px rgba(216,180,90,.55)}
+.jr-galaxy-cta:focus-visible{outline:2px solid #fff; outline-offset:4px}
+
+/* ---------- Keyframes ---------- */
+@keyframes jr-galaxy-spin{to{transform:rotate(360deg)}}
+@keyframes jr-galaxy-breathe{0%,100%{opacity:.75; scale:.94}50%{opacity:1; scale:1.06}}
+@keyframes jr-galaxy-twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){.jr-galaxy{--jr-stage:min(90vw,560px); min-height:0}}
+@media (max-width:520px){
+  .jr-galaxy{--jr-stage:min(92vw,400px); padding:48px 10px 44px}
+  .jr-galaxy-sun{opacity:.8}
+  .jr-galaxy-pedestal{box-shadow:0 0 18px rgba(216,180,90,.35)}
+  .jr-galaxy-tip{font-size:.7rem; padding:4px 8px}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .jr-galaxy *,.jr-galaxy-ready *{animation:none !important; transition:none !important}
+  .jr-galaxy-star{opacity:.6}
+}
+</style>
+<div>
+<!-- Top Announcement Bar -->
+<div class="announcement-bar">
+<div class="container">
+<span>🚩 Pavitra Nagri Pushkar (Ajmer) Se Sidha Abhimantrit 100% Certified Ratna | Free Astro Consultation</span>
+<div class="buttontopwhatsapp">
+<a class="btn btn-whatsapp" href="https://wa.me/918875508572" style="font-size: 0.75rem; padding: 4px 12px;" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+<a class="btn btn-gold" href="tel:+918875508572" style="font-size: 0.75rem; padding: 4px 12px;"><i class="fas fa-phone"></i> Call Now</a>
+</div>
+</div>
+</div>
+<!-- Header -->
+<header class="header">
+<div class="container">
+<div class="logo">
+<img alt="" src="http://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/logo-n.png" style="width:200px;"/>
+</div>
+<nav class="nav-links">
+<a href="#">Home</a>
+<a href="#shop-rashi">Shop By Rashi</a>
+<a href="#gemstones">Gemstones &amp; Upratna</a>
+<a href="#heritage">Pushkar Legacy</a>
+<a href="#consultation">Free Astro Check</a>
+</nav>
+<div class="header-contact">
+<i class="fas fa-envelope"></i>
+<span>support@jyodikratna.com</span>
+</div>
+<button aria-label="Menu" class="mobile-menu-btn">
+<i class="fas fa-bars"></i>
+</button>
+</div>
+</header>
+<!-- Continuous highlighted gemstone blessing marquee directly below navigation -->
+<section class="ratna-marquee" aria-label="रत्न अभिमंत्रण संबंधी सूचना">
+  <div class="ratna-marquee-track">
+    <span class="ratna-marquee-message">✦ रत्नों के अभिमंत्रित होने पर ही वे सही एवं सटीक सकारात्मक परिणाम प्रदान करते हैं। बिना विधिवत अभिमंत्रित किए गए रत्नों से लाभ प्राप्त नहीं होते ।</span>
+    <span class="ratna-marquee-message" aria-hidden="true">✦ रत्नों के अभिमंत्रित होने पर ही वे सही एवं सटीक सकारात्मक परिणाम प्रदान करते हैं। बिना विधिवत अभिमंत्रित किए गए रत्नों से लाभ प्राप्त नहीं होते ।</span>
+  </div>
+</section>
+<!-- Hero Section -->
+<section class="hero">
+<div class="container hero-content">
+<div class="hero-badge">🚩 Pushkar's Trusted Gemstone Store Since 1952</div>
+<h1>अपनी राशि और कुंडली के अनुसार सही प्रमाणित रत्न पहनें</h1>
+<p>Pushkar ke anubhavi jyotishon dwara vishesh abhimantrit evam Government Lab-Certified Gemstones.</p>
+<div class="hero-ctas">
+<a class="btn btn-gold" href="#consultation"><i class="fas fa-star"></i> Free Rashi Check</a>
+<a class="btn btn-whatsapp" href="https://wa.me/918875508572" target="_blank"><i class="fab fa-whatsapp"></i> Order On WhatsApp</a>
+</div>
+</div>
+</section>
+<!-- Full-width autoplay video showcase -->
+<!-- Problem Solution Section -->
+<section class="problem-solution">
+<div class="container">
+<h2 class="section-title">क्या आप इन समस्याओं से परेशान हैं?</h2>
+<p class="section-subtitle">Har samasya ka samadhan hai – sahi ratna aur sahi salah ke saath.</p>
+<div class="problem-grid">
+<div class="problem-card reveal">
+<div class="problem-icon">💼</div>
+<h3>व्यापार और करियर में रुकावट?</h3>
+<p>Job instability, career delays, or business losses.</p>
+</div>
+<div class="problem-card reveal">
+<div class="problem-icon">💰</div>
+<h3>आर्थिक तनाव और कर्ज़?</h3>
+<p>Unnecessary expenses, blocked money, and financial hurdles.</p>
+</div>
+<div class="problem-card reveal">
+<div class="problem-icon">💍</div>
+<h3>विवाह और रिश्तों से जुड़ी समस्याएँ?</h3>
+<p>Delays in marriage, relationship conflicts, or lack of harmony.</p>
+</div>
+<div class="problem-card reveal">
+<div class="problem-icon">🧘</div>
+<h3>स्वास्थ्य और मानसिक शांति?</h3>
+<p>Mental stress, anxiety, and recurring health issues.</p>
+</div>
+</div>
+<div class="bottom-tagline">"अपनी राशि के अनुसार सही रत्न धारण करें और अपनी ऊर्जा को सही दिशा में पहुँचाएँ।"</div>
+</div>
+</section>
+<!-- Shop By Rashi -->
+<section class="shop-rashi" id="shop-rashi">
+<div class="container">
+<h2 class="section-title">अपनी राशि के अनुसार चुनें</h2>
+<p class="section-subtitle">Apni rashi chunein aur uska sahi ratna janein.</p>
+<div class="rashi-grid">
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Red Coral (Moonga) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Moonga_Red_Coral.png"/>
+<h4>मेष राशि</h4>
+<p>Red Coral (Moonga)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Diamond gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Diamond.png"/>
+<h4>वृषभ राशि</h4>
+<p>Diamond / Opal</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Emerald (Panna) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Panna_Emerald.png"/>
+<h4>मिथुन राशि</h4>
+<p>Emerald (Panna)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Pearl (Moti) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Moti_Pearl.png"/>
+<h4>कर्क राशि</h4>
+<p>Pearl (Moti)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Ruby (Manik) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Manik_Ruby.png"/>
+<h4>सिंह राशि</h4>
+<p>Ruby (Manik)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Emerald (Panna) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Panna_Emerald.png"/>
+<h4>कन्या राशि</h4>
+<p>Emerald (Panna)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Opal gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Opal.png"/>
+<h4>तुला राशि</h4>
+<p>Opal / White Sapphire</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Red Coral (Moonga) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Moonga_Red_Coral.png"/>
+<h4>वृश्चिक राशि</h4>
+<p>Red Coral (Moonga)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Yellow Sapphire (Pukhraj) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Pukhraj_Yellow_Sapphire.png"/>
+<h4>धनु राशि</h4>
+<p>Yellow Sapphire (Pukhraj)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Blue Sapphire (Neelam) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Neelam_Blue_Sapphire.png"/>
+<h4>मकर राशि</h4>
+<p>Blue Sapphire (Neelam)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Blue Sapphire (Neelam) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Neelam_Blue_Sapphire.png"/>
+<h4>कुंभ राशि</h4>
+<p>Blue Sapphire (Neelam)</p>
+</div>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
+<img alt="Yellow Sapphire (Pukhraj) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Pukhraj_Yellow_Sapphire.png"/>
+<h4>मीन राशि</h4>
+<p>Yellow Sapphire (Pukhraj)</p>
+</div>
+</div>
+</div>
+</section>
+<section class="jr-galaxy" id="jr-galaxy" aria-labelledby="jr-galaxy-title">
+  <div class="jr-galaxy-dust" aria-hidden="true"></div>
+  <div class="jr-galaxy-stars" aria-hidden="true"></div>
+
+  <h2 class="jr-galaxy-title" id="jr-galaxy-title">The Cosmic Wisdom of Jyodik Ratna</h2>
+  <p class="jr-galaxy-sub">अपनी राशि और रत्न के दिव्य संबंध को जानें</p>
+
+  <div class="jr-galaxy-stage" role="group" aria-label="Jyodik Ratna logo surrounded by the 12 zodiac signs in orbit">
+    <div class="jr-galaxy-sun" aria-hidden="true"></div>
+    <div class="jr-galaxy-pedestal" aria-hidden="true"></div>
+
+    <!-- Replace src with your real logo (transparent PNG recommended) -->
+    <img class="jr-galaxy-logo" src="http://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Ornate-Golden-Zodiac-Medallion.png" alt="Jyodik Ratna logo" width="300" height="300">
+
+    <!-- Orbits: zodiac badges are injected here by JS -->
+    <div class="jr-galaxy-orbit jr-galaxy-orbit-inner" data-orbit="0">
+      <div class="jr-galaxy-slot" style="--a:-45deg"><div class="jr-galaxy-upright"><span class="jr-galaxy-planet" style="--p1:#FFE9A8;--p2:#D8B45A"></span></div></div>
+      <div class="jr-galaxy-slot" style="--a:45deg"><div class="jr-galaxy-dot"></div></div>
+      <div class="jr-galaxy-slot" style="--a:135deg"><div class="jr-galaxy-dot"></div></div>
+    </div>
+    <div class="jr-galaxy-orbit jr-galaxy-orbit-middle" data-orbit="1">
+      <div class="jr-galaxy-slot" style="--a:0deg"><div class="jr-galaxy-upright"><span class="jr-galaxy-planet has-ring" style="--p1:#D9B8FF;--p2:#7B2CBF"></span></div></div>
+      <div class="jr-galaxy-slot" style="--a:90deg"><div class="jr-galaxy-dot"></div></div>
+      <div class="jr-galaxy-slot" style="--a:180deg"><div class="jr-galaxy-dot"></div></div>
+    </div>
+    <div class="jr-galaxy-orbit jr-galaxy-orbit-outer" data-orbit="2">
+      <div class="jr-galaxy-slot" style="--a:-25deg"><div class="jr-galaxy-upright"><span class="jr-galaxy-planet" style="--p1:#A9D1FF;--p2:#2F5FC8"></span></div></div>
+      <div class="jr-galaxy-slot" style="--a:65deg"><div class="jr-galaxy-dot"></div></div>
+      <div class="jr-galaxy-slot" style="--a:155deg"><div class="jr-galaxy-dot"></div></div>
+    </div>
+  </div>
+
+  <a class="jr-galaxy-cta" href="#consultation" data-jr-cta>अपनी राशि जानें</a>
+  <p class="jr-galaxy-caption">12 राशियाँ • वैदिक ज्योतिष • पुष्कर की विरासत</p>
+</section>
+<!-- Gemstones & Spiritual Products -->
+<section class="gemstones" id="gemstones">
+<div class="container">
+<h2 class="section-title">रत्न और आध्यात्मिक उत्पाद</h2>
+<p class="section-subtitle">Certified, natural, and abhimantrit – directly from Pushkar.</p>
+<div class="gem-category">
+<h3>मुख्य रत्न</h3>
+<div class="gem-grid">
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Yellow Sapphire gemstone - Pukhraj" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Yellow-Sapphire.png"/>
+<h4>पुखराज</h4>
+<p>Pukhraj</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Blue Sapphire gemstone - Neelam" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Blue-Sapphire.webp"/>
+<h4>नीलम</h4>
+<p>Neelam</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Emerald gemstone - Panna" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Emerald.png"/>
+<h4>पन्ना</h4>
+<p>Panna</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Ruby gemstone - Manik" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Ruby.png"/>
+<h4>माणिक्य</h4>
+<p>Manik</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Pearl gemstone - Moti" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Pearl.png"/>
+<h4>मोती</h4>
+<p>Moti</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+</div>
+</div>
+<div class="gem-category">
+<h3>किफायती विकल्प और उपरत्न</h3>
+<div class="gem-grid">
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Turquoise gemstone - Firoza" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Turquoise-Firoza.png"/>
+<h4>फ़िरोज़ा</h4>
+<p>Firoza</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Amethyst gemstone - Jamunia" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Amethyst-Jamunia.webp"/>
+<h4>जमुनिया (अमेथिस्ट)</h4>
+<p>Jamunia</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Onyx gemstone - Black Stone" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Onyx-Black-Stone.webp"/>
+<h4>सुलेमानी अकीक</h4>
+<p>Black Stone</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Zircon gemstone - White Stone" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Zircon-White-Stone.png"/>
+<h4>ज़िरकॉन</h4>
+<p>White Stone</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+</div>
+</div>
+<div class="gem-category">
+<h3>आध्यात्मिक वस्तुएँ</h3>
+<div class="gem-grid">
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Rudraksha gemstone - 1 to 14 Mukhi" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Rudraksha-1-to-14-Mukhi.png"/>
+<h4>रुद्राक्ष</h4>
+<p>1 to 14 Mukhi</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
+<img alt="Pushkar Abhimantrit gemstone - Certified Rudraksha" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/rudrash.webp"/>
+<h4>पुष्कर में अभिमंत्रित उत्पाद</h4>
+<p>Certified Rudraksha</p>
+<span class="gem-label">✦ Abhimantrit ratna</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Heritage Section -->
+<section class="heritage" id="heritage">
+<div class="container">
+<h2 class="section-title">पुष्कर की 70 से अधिक वर्षों की विरासत</h2>
+<p class="section-subtitle">Since 1952 – Serving devotees with authentic gemstones and Vedic guidance.</p>
+<div class="heritage-content">
+<div class="heritage-image">
+<img alt="Jyodik Astro Jyotish Peeth Ki Durlabh Purani Photo" onerror="this.src='https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80'" src="http://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/New-Project-5.png"/>
+<p class="heritage-caption">ज्योदिक रत्न ज्योतिष पीठ की दुर्लभ पुरानी फोटो</p>
+</div>
+<div class="heritage-text">
+<h3>ज्योदिक रत्न विद्या पीठ, पुष्कर (गउ घाट)</h3>
+<p>सन् 1952 से पुष्कर (अजमेर) के पावन गौ घाट पर स्थित ज्योदिक विद्या पीठ द्वारा लाखों लोगों को सही ज्योतिषीय परामर्श एवं शुद्ध रत्न प्रदान किए गए हैं।</p>
+<p>हमारे सभी रत्न पुष्कर के विद्वान पंडितों द्वारा आपके नाम और राशि के अनुसार सिद्ध एवं विधिवत अभिमंत्रित किए जाते हैं।</p>
+<p style="color: var(--gold); font-weight: 600;">📍 Near Gau Ghat, Pushkar, Ajmer, Rajasthan</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Badges -->
+<section class="trust-badges">
+<div class="container">
+<h2 class="section-title">ज्योदिक रत्न पर भरोसा क्यों करें?</h2>
+<p class="section-subtitle">Authenticity, certification, and spiritual guidance – all in one place.</p>
+<div class="badges-grid">
+<div class="badge-card reveal">
+<i class="fas fa-check-circle"></i>
+<h4>100% प्राकृतिक और दुर्लभ अभिमंत्रित रत्न</h4>
+</div>
+<div class="badge-card reveal">
+<i class="fas fa-certificate"></i>
+<h4>सरकारी मान्यता प्राप्त लैब प्रमाणपत्र और क्यूआर सत्यापन</h4>
+</div>
+<div class="badge-card reveal">
+<i class="fas fa-om"></i>
+<h4>पुष्कर के पवित्र घाटों पर सिद्ध और अभिमंत्रित</h4>
+</div>
+<div class="badge-card reveal">
+<i class="fas fa-star"></i>
+<h4>निःशुल्क वैदिक ज्योतिष मार्गदर्शन और परामर्श</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Lead Form -->
+<section class="lead-form" id="consultation">
+<div class="container">
+<div class="form-container">
+<h2>निःशुल्क राशि और रत्न परामर्श प्राप्त करें</h2>
+<p>Fill the form and our Pushkar-based astrologer will connect with you on WhatsApp.</p>
+                [fluentform id="3"]
+            </div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>ज्योदिक रत्न</h3>
+<p>Since 1952 – Pushkar's trusted gemstone and astrology center.</p>
+<p><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> Near Gau Ghat, Pushkar, Ajmer, Rajasthan - 305022</p>
+<p><i class="fas fa-envelope" style="color: var(--gold);"></i> Support@jyodikratna.com</p>
+</div>
+<div class="footer-links">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="https://skyblue-aardvark-811628.hostingersite.com/policy/">Privacy Policy</a></li>
+<li><a href="https://skyblue-aardvark-811628.hostingersite.com/terms-and-conditions/">Terms of Service</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h4>Important Link</h4>
+<ul>
+<li><a href="#consultation">Free Astro Consultation</a></li>
+<li><a href="#shop-rashi">Shop By Rashi</a></li>
+<li><a href="#gemstones">Gemstones &amp; Upratna</a></li>
+<li><a href="#heritage">Pushkar Legacy</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h4>Contact Us</h4>
+<div class="footer-social">
+<a aria-label="WhatsApp" href="https://wa.me/918875508572" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a aria-label="Facebook" href="#"><i class="fab fa-facebook-f"></i></a>
+<a aria-label="Instagram" href="#"><i class="fab fa-instagram"></i></a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Jyodik Ratna. All rights reserved. | Made with ❤️ in Pushkar</p>
+</div>
+</div>
+</footer>
+<!-- JavaScript -->
+<script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '999';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 992) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+
+        // Premium scroll reveal effects (with graceful fallback)
+        const revealItems = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealItems.forEach((item, index) => {
+                item.style.transitionDelay = `${(index % 5) * 65}ms`;
+                revealObserver.observe(item);
+            });
+        } else {
+            revealItems.forEach(item => item.classList.add('is-visible'));
+        }
+
+    
+        // Clicking or pressing Enter/Space on a Rashi or gemstone card scrolls to the consultation form.
+        document.querySelectorAll('[data-consultation-card]').forEach(card => {
+            card.addEventListener('click', () => {
+                const formSection = document.querySelector('#consultation');
+                if (formSection) {
+                    formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    const firstField = formSection.querySelector('input:not([type="hidden"]), select, textarea');
+                    if (firstField) {
+                        window.setTimeout(() => firstField.focus({ preventScroll: true }), 650);
+                    }
+                }
+            });
+            card.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    card.click();
+                }
+            });
+        });
+
+    
+        // Ensure every Rashi and gemstone card smoothly redirects to the consultation form.
+        document.addEventListener('click', function (event) {
+            const card = event.target.closest('.rashi-card, .gem-card');
+            if (!card) return;
+            const formSection = document.querySelector('#consultation');
+            if (!formSection) return;
+            formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const firstField = formSection.querySelector('input:not([type="hidden"]), select, textarea');
+            if (firstField) window.setTimeout(function () { firstField.focus({ preventScroll: true }); }, 650);
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            const card = event.target.closest('.rashi-card, .gem-card');
+            if (!card) return;
+            event.preventDefault();
+            card.click();
+        });
+
+    </script>
+</div>
+<script id="jr-galaxy-js">
+(function () {
+  'use strict';
+
+  /* ---------- Customisable data: edit names, symbols, colours ---------- */
+  var ZODIAC = [
+    { en: 'Aries',       hi: 'मेष',     symbol: '♈', color: '#E8504F' },
+    { en: 'Taurus',      hi: 'वृषभ',    symbol: '♉', color: '#35B87A' },
+    { en: 'Gemini',      hi: 'मिथुन',   symbol: '♊', color: '#F0C75E' },
+    { en: 'Cancer',      hi: 'कर्क',    symbol: '♋', color: '#5FD3E8' },
+    { en: 'Leo',         hi: 'सिंह',    symbol: '♌', color: '#F2994A' },
+    { en: 'Virgo',       hi: 'कन्या',   symbol: '♍', color: '#5BCF9A' },
+    { en: 'Libra',       hi: 'तुला',    symbol: '♎', color: '#E56BC4' },
+    { en: 'Scorpio',     hi: 'वृश्चिक', symbol: '♏', color: '#D63B5E' },
+    { en: 'Sagittarius', hi: 'धनु',     symbol: '♐', color: '#9B6BFF' },
+    { en: 'Capricorn',   hi: 'मकर',     symbol: '♑', color: '#D8B45A' },
+    { en: 'Aquarius',    hi: 'कुंभ',    symbol: '♒', color: '#4C8DFF' },
+    { en: 'Pisces',      hi: 'मीन',     symbol: '♓', color: '#7C6CF0' }
+  ];
+  /* Start angle (deg) of the first badge on each orbit: inner, middle, outer */
+  var ORBIT_OFFSETS = [-90, -45, -70];
+  var STAR_COUNT = 70;
+
+  var root = document.getElementById('jr-galaxy');
+  if (!root) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var orbits = root.querySelectorAll('.jr-galaxy-orbit');
+
+  /* ---------- Logo fallback (placeholder gem if the image is missing) ---------- */
+  var logo = root.querySelector('.jr-galaxy-logo');
+  function useFallbackLogo() {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DC96"/><stop offset="1" stop-color="#B98F34"/></linearGradient></defs><path d="M30 16h60l22 30-52 62L8 46z" fill="url(#g)" stroke="#fff3c9" stroke-width="2"/><path d="M8 46h104M44 16l16 30 16-30M60 46l-16 62M60 46l16 62" fill="none" stroke="#7a5a14" stroke-width="1.5" opacity=".6"/></svg>';
+    logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  logo.addEventListener('error', useFallbackLogo, { once: true });
+  if (logo.complete && logo.naturalWidth === 0) useFallbackLogo();
+
+  /* ---------- Stars (lightweight, capped) ---------- */
+  var starBox = root.querySelector('.jr-galaxy-stars');
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < STAR_COUNT; i++) {
+    var s = document.createElement('span');
+    var big = i % 18 === 0;
+    s.className = 'jr-galaxy-star' + (big ? ' is-big' : '');
+    s.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (Math.random() * 100).toFixed(1) +
+      '%;--s:' + (big ? 3 : 1 + Math.random() * 1.6).toFixed(1) + 'px;--d:-' + (Math.random() * 6).toFixed(1) +
+      's;--t:' + (3 + Math.random() * 4).toFixed(1) + 's';
+    frag.appendChild(s);
+  }
+  starBox.appendChild(frag);
+
+  /* ---------- Consultation helpers ---------- */
+  function goToConsultation() {
+    var target = document.getElementById('consultation');
+    if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* Only fills a field that is actually found by name/id; never assumes one. */
+  function prefillForm(sign) {
+    var fields = document.querySelectorAll(
+      '#consultation input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), #consultation select'
+    );
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!/rashi|raashi|zodiac|sign/i.test((f.name || '') + ' ' + (f.id || ''))) continue;
+      if (f.tagName === 'SELECT') {
+        for (var j = 0; j < f.options.length; j++) {
+          var o = (f.options[j].text + ' ' + f.options[j].value).toLowerCase();
+          if (o.indexOf(sign.en.toLowerCase()) > -1 || o.indexOf(sign.hi) > -1) { f.selectedIndex = j; break; }
+        }
+      } else {
+        f.value = sign.en + ' (' + sign.hi + ')';
+      }
+      f.dispatchEvent(new Event('input', { bubbles: true }));
+      f.dispatchEvent(new Event('change', { bubbles: true }));
+      break;
+    }
+  }
+
+  /* ---------- Build the 12 badges: sign i goes to orbit i % 3 ---------- */
+  var perOrbit = [0, 0, 0];
+  ZODIAC.forEach(function (sign, idx) {
+    var o = idx % 3;
+    var angle = ORBIT_OFFSETS[o] + perOrbit[o]++ * 90;
+
+    var slot = document.createElement('div');
+    slot.className = 'jr-galaxy-slot';
+    slot.style.setProperty('--a', angle + 'deg');
+    slot.style.zIndex = '2';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'jr-galaxy-upright';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'jr-galaxy-badge';
+    btn.style.setProperty('--c', sign.color);
+    btn.textContent = sign.symbol + '\uFE0E'; /* force text glyph, not emoji */
+    btn.setAttribute('aria-label', sign.en + ' zodiac sign — ' + sign.hi);
+
+    var tip = document.createElement('span');
+    tip.className = 'jr-galaxy-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    tip.textContent = sign.en + ' • ' + sign.hi;
+
+    var orbit = orbits[o];
+    function pause(on) {
+      orbit.classList.toggle('is-paused', on);
+      orbit.classList.toggle('is-active', on);
+    }
+    btn.addEventListener('mouseenter', function () { pause(true); });
+    btn.addEventListener('mouseleave', function () { pause(false); });
+    btn.addEventListener('focus', function () { pause(true); });
+    btn.addEventListener('blur', function () { pause(false); });
+    btn.addEventListener('click', function () {
+      prefillForm(sign);
+      root.dispatchEvent(new CustomEvent('jr-galaxy:select', { detail: sign, bubbles: true }));
+      goToConsultation();
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(tip);
+    slot.appendChild(wrap);
+    orbit.appendChild(slot);
+  });
+
+  /* ---------- CTA ---------- */
+  var cta = root.querySelector('[data-jr-cta]');
+  cta.addEventListener('click', function (e) {
+    if (document.getElementById('consultation')) { e.preventDefault(); goToConsultation(); }
+  });
+
+  /* ---------- Start all animations on the same frame so that the
+     counter-rotation of badges stays perfectly in sync with their orbit ---------- */
+  requestAnimationFrame(function () { root.classList.add('jr-galaxy-ready'); });
+})();
+</script>
+</body>
+</html>
