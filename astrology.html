@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#101A32">
+<title>Pratik Astrology</title>
 </head>
 <body>
  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>   
@@ -1003,6 +1004,148 @@
             .gem-card .gem-label { font-size: .6rem !important; padding: 3px 6px !important; }
         }
 
+        /* ===== Pratik Astrology: astrology content + animations ===== */
+        .hero { background-image: radial-gradient(ellipse at 50% 120%, #3a1a4a 0%, transparent 60%), radial-gradient(ellipse at 20% 0%, #1d2f5a 0%, transparent 55%), linear-gradient(180deg,#070d1d,#0e1a36 60%,#1a1236) !important; }
+        .pa-hero-stars { position:absolute; inset:0; z-index:0; pointer-events:none; }
+        .pa-hero-stars i { position:absolute; left:var(--x); top:var(--y); width:var(--s); height:var(--s); border-radius:50%; background:#fff; box-shadow:0 0 6px #fff; opacity:.2; animation:paTwinkle var(--t) ease-in-out infinite; animation-delay:var(--d); }
+        .pa-hero-wheel { position:absolute; z-index:0; top:50%; left:50%; width:min(760px,130vw); height:auto; translate:-50% -50%; color:rgba(216,180,90,.22); animation:paSpin 120s linear infinite; pointer-events:none; }
+        .pa-hero-wheel text { font-family:'Segoe UI Symbol','Noto Sans Symbols',sans-serif; }
+        .pa-shooting-star { position:absolute; z-index:0; top:12%; left:-10%; width:140px; height:2px; background:linear-gradient(90deg,transparent,#fff6d0); border-radius:2px; transform:rotate(18deg); opacity:0; animation:paShoot 7s ease-in 2s infinite; }
+        .pa-shooting-star.s2 { top:30%; animation-delay:5.5s; animation-duration:9s; }
+        .pa-planet { position:absolute; z-index:0; border-radius:50%; pointer-events:none; }
+        .pa-planet.p1 { width:70px; height:70px; top:14%; right:8%; background:radial-gradient(circle at 30% 30%,#ffe7a3,#d8b45a 55%,#7a5a14); box-shadow:0 0 40px rgba(216,180,90,.45); animation:paFloat 7s ease-in-out infinite; }
+        .pa-planet.p2 { width:38px; height:38px; bottom:16%; left:9%; background:radial-gradient(circle at 30% 30%,#d9c2ff,#7b2cbf 60%,#2c0f4d); box-shadow:0 0 28px rgba(155,107,255,.5); animation:paFloat 9s ease-in-out -3s infinite; }
+        .pa-planet.p2::after { content:""; position:absolute; inset:-6px -16px; border:2px solid rgba(217,184,255,.55); border-radius:50%; transform:rotate(-20deg); }
+        .pa-rotator { display:inline-block; color:var(--gold); background:linear-gradient(90deg,#f6dc8f,#d8b45a,#fff3c4,#d8b45a); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:paShimmer 4s linear infinite; transition:opacity .35s ease, transform .35s ease; }
+        .pa-rotator.is-out { opacity:0; transform:translateY(12px); }
+        .pa-hero-points { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; margin-top:26px; font-size:.92rem; color:#f1e6c8; }
+        .pa-hero-points i { color:var(--gold); margin-right:6px; }
+        .pa-hero-points span { animation:riseIn .8s ease both; }
+        .pa-hero-points span:nth-child(2){animation-delay:.15s} .pa-hero-points span:nth-child(3){animation-delay:.3s}
+        .pa-scroll-cue { position:absolute; z-index:2; bottom:22px; left:50%; translate:-50% 0; width:26px; height:42px; border:2px solid rgba(216,180,90,.7); border-radius:20px; }
+        .pa-scroll-cue span { position:absolute; left:50%; top:8px; width:4px; height:8px; margin-left:-2px; border-radius:4px; background:var(--gold); animation:paScroll 1.8s ease-in-out infinite; }
+
+        /* Rashi cards with animated zodiac glyphs */
+        .rashi-card { padding:22px 10px 18px !important; }
+        .rashi-symbol { display:grid; place-items:center; width:76px; height:76px; margin:0 auto 6px; border-radius:50%; font-size:2.4rem; line-height:1; color:#7b5b17; font-family:'Segoe UI Symbol','Noto Sans Symbols',sans-serif; background:radial-gradient(circle at 35% 30%,#fff8e1,#f1dfae 60%,#d8b45a); box-shadow:0 0 0 4px rgba(216,180,90,.15), 0 8px 22px rgba(216,180,90,.35); animation:paFloat 5s ease-in-out infinite; animation-delay:calc(var(--i) * -.4s); transition:transform .5s ease, box-shadow .5s ease; }
+        .rashi-card:hover .rashi-symbol { transform:rotateY(360deg) scale(1.08); box-shadow:0 0 0 6px rgba(216,180,90,.25), 0 0 30px rgba(216,180,90,.65); }
+        .rashi-card .rashi-tag { display:inline-block; margin-top:8px; font-size:.7rem; color:var(--text-light); letter-spacing:.3px; position:relative; z-index:1; }
+
+        /* Service cards */
+        .svc-card { padding:26px 18px 22px !important; }
+        .svc-icon { width:70px; height:70px; margin:0 auto 4px; display:grid; place-items:center; border-radius:50%; font-size:1.6rem; color:#fff; background:linear-gradient(135deg,#101a32,#3a2050); box-shadow:0 8px 20px rgba(16,26,50,.25); position:relative; transition:transform .5s ease; }
+        .svc-icon::before { content:""; position:absolute; inset:-6px; border-radius:50%; border:2px dashed rgba(216,180,90,.6); animation:paSpin 14s linear infinite; }
+        .svc-icon i { color:var(--gold); }
+        .svc-card:hover .svc-icon { transform:scale(1.1) rotate(-8deg); }
+        .svc-card:hover .svc-icon::before { animation-duration:3s; }
+        .svc-card p { font-size:.85rem !important; line-height:1.55; margin-top:6px !important; }
+
+        /* Process steps */
+        .pa-process { padding:80px 0; background:linear-gradient(180deg,#fbf8f1,#f3ead8); }
+        .pa-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; position:relative; }
+        .pa-steps::before { content:""; position:absolute; top:44px; left:16%; right:16%; height:2px; background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px); background-size:200% 100%; animation:paDash 6s linear infinite; z-index:0; }
+        .pa-step { position:relative; z-index:1; background:#fff; border:1px solid rgba(216,180,90,.35); border-radius:18px; padding:30px 22px 24px; text-align:center; box-shadow:0 10px 26px rgba(16,26,50,.06); transition:transform .35s ease, box-shadow .35s ease; }
+        .pa-step:hover { transform:translateY(-8px); box-shadow:0 18px 38px rgba(16,26,50,.13); }
+        .pa-step-num { width:30px; height:30px; margin:0 auto 12px; display:grid; place-items:center; border-radius:50%; background:var(--gold); color:#101a32; font-weight:700; font-size:.9rem; animation:paPulse 2.4s ease-in-out infinite; }
+        .pa-step > i { font-size:2rem; color:var(--crimson); margin-bottom:10px; display:block; }
+        .pa-step h4 { color:var(--royal-blue); font-size:1.05rem; margin-bottom:6px; }
+        .pa-step p { font-size:.88rem; color:var(--text-light); }
+
+        /* About: animated kundli + counters */
+        .pa-kundli-wrap { display:flex; flex-direction:column; align-items:center; }
+        .pa-kundli { width:100%; max-width:360px; filter:drop-shadow(0 0 22px rgba(216,180,90,.35)); }
+        .pa-kundli .k-line { fill:none; stroke:var(--gold); stroke-width:2; stroke-dasharray:1200; stroke-dashoffset:1200; }
+        .pa-kundli.is-drawn .k-line { animation:paDraw 2.6s ease forwards; }
+        .pa-kundli .k-planets text { fill:#fff3c4; opacity:0; font-family:'Noto Sans Devanagari',sans-serif; }
+        .pa-kundli.is-drawn .k-planets text { animation:paFadeGlow 3s ease forwards, paGlow 3s ease-in-out 3s infinite; }
+        .pa-kundli.is-drawn .k-planets text:nth-child(2){animation-delay:2.1s,3.1s} .pa-kundli.is-drawn .k-planets text:nth-child(3){animation-delay:2.25s,3.25s}
+        .pa-kundli.is-drawn .k-planets text:nth-child(4){animation-delay:2.4s,3.4s} .pa-kundli.is-drawn .k-planets text:nth-child(5){animation-delay:2.55s,3.55s}
+        .pa-kundli.is-drawn .k-planets text:nth-child(6){animation-delay:2.7s,3.7s} .pa-kundli.is-drawn .k-planets text:nth-child(7){animation-delay:2.85s,3.85s}
+        .pa-kundli.is-drawn .k-planets text:nth-child(8){animation-delay:3s,4s} .pa-kundli.is-drawn .k-planets text:nth-child(9){animation-delay:3.15s,4.15s}
+        .pa-kundli.is-drawn .k-planets text:nth-child(1){animation-delay:1.95s,2.95s}
+        .pa-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px; }
+        .pa-stats div { text-align:center; padding:14px 6px; border-radius:14px; border:1px solid rgba(216,180,90,.35); background:rgba(255,255,255,.04); }
+        .pa-stats strong { display:block; font-size:1.9rem; color:var(--gold); line-height:1.1; }
+        .pa-stats span { font-size:.8rem; opacity:.85; }
+
+        /* FAQ */
+        .pa-faq { padding:80px 0; background:#fff; }
+        .pa-faq-list { max-width:820px; margin:0 auto; display:grid; gap:12px; }
+        .pa-faq details { border:1px solid rgba(216,180,90,.35); border-radius:14px; background:#fbf8f1; overflow:hidden; }
+        .pa-faq summary { cursor:pointer; list-style:none; padding:16px 48px 16px 20px; font-weight:600; color:var(--royal-blue); position:relative; }
+        .pa-faq summary::-webkit-details-marker { display:none; }
+        .pa-faq summary::after { content:"+"; position:absolute; right:20px; top:50%; translate:0 -50%; font-size:1.4rem; color:var(--gold); transition:transform .3s ease; }
+        .pa-faq details[open] summary::after { transform:rotate(45deg); }
+        .pa-faq details p { padding:0 20px 18px; color:var(--text-light); animation:riseIn .4s ease both; }
+
+        /* Floating WhatsApp */
+        .pa-float-wa { position:fixed; right:18px; bottom:18px; z-index:1000; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; font-size:1.8rem; color:#fff; background:var(--whatsapp); box-shadow:0 8px 24px rgba(37,211,102,.45); }
+        .pa-float-wa::before { content:""; position:absolute; inset:0; border-radius:50%; background:var(--whatsapp); z-index:-1; animation:paRipple 2s ease-out infinite; }
+
+        /* Richer reveal */
+        .reveal { transform:translateY(28px) scale(.97); filter:blur(4px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .8s ease; }
+        .reveal.is-visible { transform:none; filter:none; }
+
+        @keyframes paTwinkle { 0%,100%{opacity:.15} 50%{opacity:1} }
+        @keyframes paSpin { to { transform:rotate(360deg); } }
+        @keyframes paShoot { 0%{opacity:0; transform:translate(0,0) rotate(18deg)} 5%{opacity:1} 20%{opacity:0; transform:translate(70vw,23vw) rotate(18deg)} 100%{opacity:0; transform:translate(70vw,23vw) rotate(18deg)} }
+        @keyframes paFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes paShimmer { to { background-position:-300% 0; } }
+        @keyframes paScroll { 0%{opacity:0; transform:translateY(0)} 40%{opacity:1} 100%{opacity:0; transform:translateY(14px)} }
+        @keyframes paDash { to { background-position:-200% 0; } }
+        @keyframes paPulse { 0%,100%{box-shadow:0 0 0 0 rgba(216,180,90,.6)} 50%{box-shadow:0 0 0 10px rgba(216,180,90,0)} }
+        @keyframes paDraw { to { stroke-dashoffset:0; } }
+        @keyframes paFadeGlow { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+        @keyframes paGlow { 0%,100%{fill:#fff3c4} 50%{fill:#d8b45a} }
+        @keyframes paRipple { from{transform:scale(1); opacity:.6} to{transform:scale(1.7); opacity:0} }
+
+        /* Consultation form */
+        .pa-form .form-group { margin-bottom:18px; }
+        .pa-req { color:var(--crimson); }
+        .pa-input { position:relative; }
+        .pa-input i { position:absolute; left:15px; top:50%; translate:0 -50%; color:var(--gold); font-size:.95rem; pointer-events:none; transition:transform .3s ease; }
+        .pa-form .pa-input input { padding-left:42px; background:#fdfaf3; border:1px solid rgba(216,180,90,.45); min-height:48px; color:var(--text-dark); }
+        .pa-form .pa-input input:focus { background:#fff; border-color:var(--gold); box-shadow:0 0 0 4px rgba(216,180,90,.18); }
+        .pa-form .pa-input:focus-within i { transform:scale(1.2); }
+        .pa-form .form-group.has-error input { border-color:#c0392b; background:#fff6f5; animation:paShake .35s ease; }
+        .pa-error { display:block; min-height:1em; margin-top:4px; font-size:.78rem; color:#c0392b; }
+        .pa-form .form-submit { color:#101a32; font-size:1.05rem; }
+        .pa-form-note { text-align:center; font-size:.82rem; color:var(--text-light); margin-top:12px; }
+        .pa-form-note i { color:var(--gold); margin-right:4px; }
+        .pa-form-success { margin-top:14px; padding:14px 16px; border-radius:12px; background:#eafaf0; border:1px solid #9fdfb6; color:#1e7a45; font-size:.92rem; text-align:center; animation:riseIn .5s ease both; }
+        @keyframes paShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+        /* Even desktop grids: 6 rashi per row, services 3 / 4 / 5 per row */
+        @media (min-width: 993px) {
+            .rashi-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+            #services .gem-category:nth-of-type(1) .gem-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+            #services .gem-category:nth-of-type(2) .gem-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+            #services .gem-category:nth-of-type(3) .gem-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+        }
+        @media (min-width: 769px) and (max-width: 992px) {
+            .rashi-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+            #services .gem-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        }
+        @media (max-width: 768px) {
+            .pa-steps { grid-template-columns:1fr; gap:18px; }
+            .pa-steps::before { display:none; }
+            .pa-stats { grid-template-columns:repeat(2,1fr); }
+            .pa-planet.p1 { width:46px; height:46px; top:8%; right:4%; }
+            .pa-planet.p2 { display:none; }
+            .rashi-symbol { width:60px; height:60px; font-size:1.9rem; }
+            .svc-icon { width:56px; height:56px; font-size:1.3rem; }
+            .svc-card { padding:20px 10px 16px !important; }
+            .svc-card p { font-size:.75rem !important; }
+            .pa-process, .pa-faq { padding:48px 0; }
+            .pa-float-wa { width:52px; height:52px; font-size:1.6rem; right:14px; bottom:14px; }
+            .pa-scroll-cue { display:none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pa-kundli .k-line { stroke-dashoffset:0; }
+            .pa-kundli .k-planets text { opacity:1; }
+            .reveal { filter:none; }
+        }
+
     </style>
     <style id="jr-galaxy-css">
 /* ---------- Section + tokens ---------- */
@@ -1188,10 +1331,10 @@
 <!-- Top Announcement Bar -->
 <div class="announcement-bar">
 <div class="container">
-<span>🚩 Pavitra Nagri Pushkar (Ajmer) Se Sidha Abhimantrit 100% Certified Ratna | Free Astro Consultation</span>
+<span>🔯 Vedic Jyotish • Kundli Vishleshan • Kundli Milan | Free Astro Consultation</span>
 <div class="buttontopwhatsapp">
-<a class="btn btn-whatsapp" href="https://wa.me/918875508572" style="font-size: 0.75rem; padding: 4px 12px;" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-<a class="btn btn-gold" href="tel:+918875508572" style="font-size: 0.75rem; padding: 4px 12px;"><i class="fas fa-phone"></i> Call Now</a>
+<a class="btn btn-whatsapp" href="https://wa.me/910987654321" style="font-size: 0.75rem; padding: 4px 12px;" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+<a class="btn btn-gold" href="tel:0987654321" style="font-size: 0.75rem; padding: 4px 12px;"><i class="fas fa-phone"></i> Call Now</a>
 </div>
 </div>
 </div>
@@ -1199,139 +1342,281 @@
 <header class="header">
 <div class="container">
 <div class="logo">
-<img alt="" src="http://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/logo-n.png" style="width:200px;"/>
+<i class="fas fa-om"></i><div>Pratik Astrology<span>Vedic Jyotish &amp; Remedies</span></div>
 </div>
 <nav class="nav-links">
 <a href="#">Home</a>
-<a href="#shop-rashi">Shop By Rashi</a>
-<a href="#gemstones">Gemstones &amp; Upratna</a>
-<a href="#heritage">Pushkar Legacy</a>
-<a href="#consultation">Free Astro Check</a>
+<a href="#services">Services</a>
+<a href="#shop-rashi">Rashi</a>
+<a href="#process">How It Works</a>
+<a href="#heritage">About</a>
+<a href="#consultation">Free Kundli</a>
 </nav>
 <div class="header-contact">
 <i class="fas fa-envelope"></i>
-<span>support@jyodikratna.com</span>
+<span>om@astrology.com</span>
 </div>
 <button aria-label="Menu" class="mobile-menu-btn">
 <i class="fas fa-bars"></i>
 </button>
 </div>
 </header>
-<!-- Continuous highlighted gemstone blessing marquee directly below navigation -->
-<section class="ratna-marquee" aria-label="रत्न अभिमंत्रण संबंधी सूचना">
+<!-- Astrology marquee directly below navigation -->
+<section class="ratna-marquee" aria-label="ज्योतिष संदेश">
   <div class="ratna-marquee-track">
-    <span class="ratna-marquee-message">✦ रत्नों के अभिमंत्रित होने पर ही वे सही एवं सटीक सकारात्मक परिणाम प्रदान करते हैं। बिना विधिवत अभिमंत्रित किए गए रत्नों से लाभ प्राप्त नहीं होते ।</span>
-    <span class="ratna-marquee-message" aria-hidden="true">✦ रत्नों के अभिमंत्रित होने पर ही वे सही एवं सटीक सकारात्मक परिणाम प्रदान करते हैं। बिना विधिवत अभिमंत्रित किए गए रत्नों से लाभ प्राप्त नहीं होते ।</span>
+    <span class="ratna-marquee-message">✦ ग्रह आपके कर्मों का दर्पण हैं – सही समय पर सही मार्गदर्शन से जीवन की हर दिशा बदली जा सकती है। ✦ जन्म कुंडली • कुंडली मिलान • वास्तु • अंक ज्योतिष • ग्रह दोष निवारण</span>
+    <span class="ratna-marquee-message" aria-hidden="true">✦ ग्रह आपके कर्मों का दर्पण हैं – सही समय पर सही मार्गदर्शन से जीवन की हर दिशा बदली जा सकती है। ✦ जन्म कुंडली • कुंडली मिलान • वास्तु • अंक ज्योतिष • ग्रह दोष निवारण</span>
   </div>
 </section>
 <!-- Hero Section -->
 <section class="hero">
+<div class="pa-hero-stars" aria-hidden="true"></div>
+<svg class="pa-hero-wheel" viewBox="0 0 400 400" aria-hidden="true">
+  <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-width="1"/>
+  <circle cx="200" cy="200" r="70" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+  <g class="pa-wheel-spokes"></g>
+  <g class="pa-wheel-signs" font-size="26" text-anchor="middle" fill="currentColor"></g>
+</svg>
+<span class="pa-shooting-star" aria-hidden="true"></span>
+<span class="pa-shooting-star s2" aria-hidden="true"></span>
+<span class="pa-planet p1" aria-hidden="true"></span>
+<span class="pa-planet p2" aria-hidden="true"></span>
 <div class="container hero-content">
-<div class="hero-badge">🚩 Pushkar's Trusted Gemstone Store Since 1952</div>
-<h1>अपनी राशि और कुंडली के अनुसार सही प्रमाणित रत्न पहनें</h1>
-<p>Pushkar ke anubhavi jyotishon dwara vishesh abhimantrit evam Government Lab-Certified Gemstones.</p>
+<div class="hero-badge">🔯 अनुभवी वैदिक ज्योतिषाचार्य द्वारा सटीक मार्गदर्शन</div>
+<h1>ग्रहों की चाल से जानें अपना <span class="pa-rotator" aria-live="polite">भविष्य</span></h1>
+<p>Janam Kundli, Kundli Milan, Career, Vivah aur Grah Dosh – har prashn ka sateek jyotishiya samadhan, saral vaidik upayon ke saath.</p>
 <div class="hero-ctas">
-<a class="btn btn-gold" href="#consultation"><i class="fas fa-star"></i> Free Rashi Check</a>
-<a class="btn btn-whatsapp" href="https://wa.me/918875508572" target="_blank"><i class="fab fa-whatsapp"></i> Order On WhatsApp</a>
+<a class="btn btn-gold" href="#consultation"><i class="fas fa-star"></i> Free Kundli Check</a>
+<a class="btn btn-whatsapp" href="https://wa.me/910987654321" target="_blank"><i class="fab fa-whatsapp"></i> Ask On WhatsApp</a>
+</div>
+<div class="pa-hero-points">
+<span><i class="fas fa-check"></i> वैदिक पद्धति</span>
+<span><i class="fas fa-check"></i> गोपनीय परामर्श</span>
+<span><i class="fas fa-check"></i> सरल उपाय</span>
 </div>
 </div>
+<a class="pa-scroll-cue" href="#problems" aria-label="Scroll down"><span></span></a>
 </section>
-<!-- Full-width autoplay video showcase -->
 <!-- Problem Solution Section -->
-<section class="problem-solution">
+<section class="problem-solution" id="problems">
 <div class="container">
 <h2 class="section-title">क्या आप इन समस्याओं से परेशान हैं?</h2>
-<p class="section-subtitle">Har samasya ka samadhan hai – sahi ratna aur sahi salah ke saath.</p>
+<p class="section-subtitle">Har samasya ki jad grahon mein chhupi hai – sahi kundli vishleshan se milega sahi samadhan.</p>
 <div class="problem-grid">
 <div class="problem-card reveal">
 <div class="problem-icon">💼</div>
 <h3>व्यापार और करियर में रुकावट?</h3>
-<p>Job instability, career delays, or business losses.</p>
+<p>Job instability, career delays, promotion ruk jana ya business mein nuksaan.</p>
 </div>
 <div class="problem-card reveal">
 <div class="problem-icon">💰</div>
 <h3>आर्थिक तनाव और कर्ज़?</h3>
-<p>Unnecessary expenses, blocked money, and financial hurdles.</p>
+<p>Paisa tikta nahi, karz badh raha hai ya atka hua dhan nahi mil raha.</p>
 </div>
 <div class="problem-card reveal">
 <div class="problem-icon">💍</div>
-<h3>विवाह और रिश्तों से जुड़ी समस्याएँ?</h3>
-<p>Delays in marriage, relationship conflicts, or lack of harmony.</p>
+<h3>विवाह में देरी या रिश्तों में तनाव?</h3>
+<p>Shaadi mein deri, manglik dosh, pati-patni mein matbhed ya rishte tootna.</p>
 </div>
 <div class="problem-card reveal">
 <div class="problem-icon">🧘</div>
-<h3>स्वास्थ्य और मानसिक शांति?</h3>
-<p>Mental stress, anxiety, and recurring health issues.</p>
+<h3>स्वास्थ्य और मानसिक अशांति?</h3>
+<p>Baar-baar bimari, chinta, neend na aana ya ghar mein ashanti.</p>
 </div>
 </div>
-<div class="bottom-tagline">"अपनी राशि के अनुसार सही रत्न धारण करें और अपनी ऊर्जा को सही दिशा में पहुँचाएँ।"</div>
+<div class="bottom-tagline">"सही समय, सही दिशा और सही उपाय – यही है सफल जीवन का ज्योतिषीय सूत्र।"</div>
 </div>
 </section>
-<!-- Shop By Rashi -->
+<!-- Services -->
+<section class="gemstones" id="services">
+<div class="container">
+<h2 class="section-title">हमारी ज्योतिष सेवाएँ</h2>
+<p class="section-subtitle">Vedic jyotish ke har kshetra mein vishwasniya aur sateek margdarshan.</p>
+<div class="gem-category">
+<h3><i class="fas fa-star-of-life"></i> मुख्य ज्योतिष परामर्श</h3>
+<div class="gem-grid">
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Janam Kundli – book consultation">
+<div class="svc-icon"><i class="fas fa-scroll"></i></div>
+<h4>जन्म कुंडली विश्लेषण</h4>
+<p>ग्रह, भाव और दशा के आधार पर संपूर्ण जीवन का विस्तृत विश्लेषण।</p>
+<span class="gem-label">✦ Janam Kundli</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Kundli Milan – book consultation">
+<div class="svc-icon"><i class="fas fa-heart"></i></div>
+<h4>कुंडली मिलान</h4>
+<p>36 गुण मिलान, मांगलिक दोष जाँच और सुखी वैवाहिक जीवन का मार्गदर्शन।</p>
+<span class="gem-label">✦ Kundli Milan</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Career & Business – book consultation">
+<div class="svc-icon"><i class="fas fa-briefcase"></i></div>
+<h4>करियर और व्यापार</h4>
+<p>सही करियर, नौकरी परिवर्तन और व्यापार वृद्धि के लिए ज्योतिषीय सलाह।</p>
+<span class="gem-label">✦ Career & Business</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Finance – book consultation">
+<div class="svc-icon"><i class="fas fa-coins"></i></div>
+<h4>धन और समृद्धि</h4>
+<p>आर्थिक रुकावटें, कर्ज़ और निवेश के सही समय की जानकारी।</p>
+<span class="gem-label">✦ Finance</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Yearly Prediction – book consultation">
+<div class="svc-icon"><i class="fas fa-sun"></i></div>
+<h4>वार्षिक भविष्यफल</h4>
+<p>आने वाले वर्ष के शुभ-अशुभ समय और ग्रह गोचर का प्रभाव।</p>
+<span class="gem-label">✦ Yearly Prediction</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Health Astrology – book consultation">
+<div class="svc-icon"><i class="fas fa-heartbeat"></i></div>
+<h4>स्वास्थ्य ज्योतिष</h4>
+<p>कुंडली के अनुसार स्वास्थ्य संबंधी सावधानियाँ और उपाय।</p>
+<span class="gem-label">✦ Health Astrology</span>
+</div>
+</div>
+</div>
+<div class="gem-category">
+<h3><i class="fas fa-shield-alt"></i> ग्रह दोष निवारण</h3>
+<div class="gem-grid">
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Mangal Dosh – book consultation">
+<div class="svc-icon"><i class="fas fa-fire"></i></div>
+<h4>मांगलिक दोष</h4>
+<p>विवाह में देरी और तनाव के लिए मंगल दोष निवारण उपाय।</p>
+<span class="gem-label">✦ Mangal Dosh</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Shani Sade Sati – book consultation">
+<div class="svc-icon"><i class="fas fa-hourglass-half"></i></div>
+<h4>शनि साढ़ेसाती</h4>
+<p>साढ़ेसाती और ढैय्या के प्रभाव को कम करने के सरल उपाय।</p>
+<span class="gem-label">✦ Shani Sade Sati</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Kaal Sarp Dosh – book consultation">
+<div class="svc-icon"><i class="fas fa-infinity"></i></div>
+<h4>कालसर्प दोष</h4>
+<p>राहु-केतु से बने कालसर्प योग की पहचान और शांति पूजा।</p>
+<span class="gem-label">✦ Kaal Sarp Dosh</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Pitra Dosh – book consultation">
+<div class="svc-icon"><i class="fas fa-praying-hands"></i></div>
+<h4>पितृ दोष</h4>
+<p>पूर्वजों से जुड़े दोष की शांति हेतु वैदिक विधि और उपाय।</p>
+<span class="gem-label">✦ Pitra Dosh</span>
+</div>
+</div>
+</div>
+<div class="gem-category">
+<h3><i class="fas fa-compass"></i> वास्तु, अंक ज्योतिष और अन्य सेवाएँ</h3>
+<div class="gem-grid">
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Vastu Shastra – book consultation">
+<div class="svc-icon"><i class="fas fa-home"></i></div>
+<h4>वास्तु शास्त्र</h4>
+<p>घर और ऑफिस के लिए वास्तु परामर्श – बिना तोड़फोड़ के उपाय।</p>
+<span class="gem-label">✦ Vastu Shastra</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Numerology – book consultation">
+<div class="svc-icon"><i class="fas fa-sort-numeric-up"></i></div>
+<h4>अंक ज्योतिष</h4>
+<p>नाम, मोबाइल नंबर और भाग्यांक के अनुसार सही चुनाव।</p>
+<span class="gem-label">✦ Numerology</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Palmistry – book consultation">
+<div class="svc-icon"><i class="fas fa-hand-paper"></i></div>
+<h4>हस्त रेखा</h4>
+<p>हाथ की रेखाओं से भविष्य, स्वभाव और भाग्य की जानकारी।</p>
+<span class="gem-label">✦ Palmistry</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Shubh Muhurat – book consultation">
+<div class="svc-icon"><i class="fas fa-calendar-check"></i></div>
+<h4>शुभ मुहूर्त</h4>
+<p>विवाह, गृह प्रवेश, व्यापार आरंभ और नामकरण के शुभ मुहूर्त।</p>
+<span class="gem-label">✦ Shubh Muhurat</span>
+</div>
+<div class="gem-card svc-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Gemstone Advice – book consultation">
+<div class="svc-icon"><i class="fas fa-gem"></i></div>
+<h4>रत्न परामर्श</h4>
+<p>कुंडली के अनुसार सही रत्न, उपरत्न और रुद्राक्ष का सुझाव।</p>
+<span class="gem-label">✦ Gemstone Advice</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Rashi -->
 <section class="shop-rashi" id="shop-rashi">
 <div class="container">
-<h2 class="section-title">अपनी राशि के अनुसार चुनें</h2>
-<p class="section-subtitle">Apni rashi chunein aur uska sahi ratna janein.</p>
+<h2 class="section-title">अपनी राशि चुनें</h2>
+<p class="section-subtitle">Apni rashi chunein aur jaanein aapke grah aapke baare mein kya kehte hain.</p>
 <div class="rashi-grid">
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Red Coral (Moonga) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Moonga_Red_Coral.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Aries (मेष) – free horoscope consultation" style="--i:0">
+<span class="rashi-symbol" aria-hidden="true">♈&#xFE0E;</span>
 <h4>मेष राशि</h4>
-<p>Red Coral (Moonga)</p>
+<p>स्वामी ग्रह: मंगल</p>
+<span class="rashi-tag">Aries • अग्नि तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Diamond gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Diamond.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Taurus (वृषभ) – free horoscope consultation" style="--i:1">
+<span class="rashi-symbol" aria-hidden="true">♉&#xFE0E;</span>
 <h4>वृषभ राशि</h4>
-<p>Diamond / Opal</p>
+<p>स्वामी ग्रह: शुक्र</p>
+<span class="rashi-tag">Taurus • पृथ्वी तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Emerald (Panna) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Panna_Emerald.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Gemini (मिथुन) – free horoscope consultation" style="--i:2">
+<span class="rashi-symbol" aria-hidden="true">♊&#xFE0E;</span>
 <h4>मिथुन राशि</h4>
-<p>Emerald (Panna)</p>
+<p>स्वामी ग्रह: बुध</p>
+<span class="rashi-tag">Gemini • वायु तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Pearl (Moti) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Moti_Pearl.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Cancer (कर्क) – free horoscope consultation" style="--i:3">
+<span class="rashi-symbol" aria-hidden="true">♋&#xFE0E;</span>
 <h4>कर्क राशि</h4>
-<p>Pearl (Moti)</p>
+<p>स्वामी ग्रह: चंद्र</p>
+<span class="rashi-tag">Cancer • जल तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Ruby (Manik) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Manik_Ruby.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Leo (सिंह) – free horoscope consultation" style="--i:4">
+<span class="rashi-symbol" aria-hidden="true">♌&#xFE0E;</span>
 <h4>सिंह राशि</h4>
-<p>Ruby (Manik)</p>
+<p>स्वामी ग्रह: सूर्य</p>
+<span class="rashi-tag">Leo • अग्नि तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Emerald (Panna) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Panna_Emerald.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Virgo (कन्या) – free horoscope consultation" style="--i:5">
+<span class="rashi-symbol" aria-hidden="true">♍&#xFE0E;</span>
 <h4>कन्या राशि</h4>
-<p>Emerald (Panna)</p>
+<p>स्वामी ग्रह: बुध</p>
+<span class="rashi-tag">Virgo • पृथ्वी तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Opal gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Opal.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Libra (तुला) – free horoscope consultation" style="--i:6">
+<span class="rashi-symbol" aria-hidden="true">♎&#xFE0E;</span>
 <h4>तुला राशि</h4>
-<p>Opal / White Sapphire</p>
+<p>स्वामी ग्रह: शुक्र</p>
+<span class="rashi-tag">Libra • वायु तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Red Coral (Moonga) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Moonga_Red_Coral.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Scorpio (वृश्चिक) – free horoscope consultation" style="--i:7">
+<span class="rashi-symbol" aria-hidden="true">♏&#xFE0E;</span>
 <h4>वृश्चिक राशि</h4>
-<p>Red Coral (Moonga)</p>
+<p>स्वामी ग्रह: मंगल</p>
+<span class="rashi-tag">Scorpio • जल तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Yellow Sapphire (Pukhraj) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Pukhraj_Yellow_Sapphire.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Sagittarius (धनु) – free horoscope consultation" style="--i:8">
+<span class="rashi-symbol" aria-hidden="true">♐&#xFE0E;</span>
 <h4>धनु राशि</h4>
-<p>Yellow Sapphire (Pukhraj)</p>
+<p>स्वामी ग्रह: गुरु</p>
+<span class="rashi-tag">Sagittarius • अग्नि तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Blue Sapphire (Neelam) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Neelam_Blue_Sapphire.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Capricorn (मकर) – free horoscope consultation" style="--i:9">
+<span class="rashi-symbol" aria-hidden="true">♑&#xFE0E;</span>
 <h4>मकर राशि</h4>
-<p>Blue Sapphire (Neelam)</p>
+<p>स्वामी ग्रह: शनि</p>
+<span class="rashi-tag">Capricorn • पृथ्वी तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Blue Sapphire (Neelam) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Neelam_Blue_Sapphire.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Aquarius (कुंभ) – free horoscope consultation" style="--i:10">
+<span class="rashi-symbol" aria-hidden="true">♒&#xFE0E;</span>
 <h4>कुंभ राशि</h4>
-<p>Blue Sapphire (Neelam)</p>
+<p>स्वामी ग्रह: शनि</p>
+<span class="rashi-tag">Aquarius • वायु तत्व</span>
 </div>
-<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this rashi">
-<img alt="Yellow Sapphire (Pukhraj) gemstone" class="rashi-photo" loading="lazy" onerror="this.style.display=\'none\'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Pukhraj_Yellow_Sapphire.png"/>
+<div class="rashi-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Pisces (मीन) – free horoscope consultation" style="--i:11">
+<span class="rashi-symbol" aria-hidden="true">♓&#xFE0E;</span>
 <h4>मीन राशि</h4>
-<p>Yellow Sapphire (Pukhraj)</p>
+<p>स्वामी ग्रह: गुरु</p>
+<span class="rashi-tag">Pisces • जल तत्व</span>
 </div>
 </div>
 </div>
@@ -1340,15 +1625,14 @@
   <div class="jr-galaxy-dust" aria-hidden="true"></div>
   <div class="jr-galaxy-stars" aria-hidden="true"></div>
 
-  <h2 class="jr-galaxy-title" id="jr-galaxy-title">The Cosmic Wisdom of Jyodik Ratna</h2>
-  <p class="jr-galaxy-sub">अपनी राशि और रत्न के दिव्य संबंध को जानें</p>
+  <h2 class="jr-galaxy-title" id="jr-galaxy-title">The Cosmic Wisdom of Pratik Astrology</h2>
+  <p class="jr-galaxy-sub">नवग्रह और 12 राशियों के दिव्य संबंध को जानें</p>
 
-  <div class="jr-galaxy-stage" role="group" aria-label="Jyodik Ratna logo surrounded by the 12 zodiac signs in orbit">
+  <div class="jr-galaxy-stage" role="group" aria-label="Pratik Astrology medallion surrounded by the 12 zodiac signs in orbit">
     <div class="jr-galaxy-sun" aria-hidden="true"></div>
     <div class="jr-galaxy-pedestal" aria-hidden="true"></div>
 
-    <!-- Replace src with your real logo (transparent PNG recommended) -->
-    <img class="jr-galaxy-logo" src="http://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Ornate-Golden-Zodiac-Medallion.png" alt="Jyodik Ratna logo" width="300" height="300">
+    <img class="jr-galaxy-logo" src="http://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Ornate-Golden-Zodiac-Medallion.png" alt="Pratik Astrology zodiac medallion" width="300" height="300">
 
     <!-- Orbits: zodiac badges are injected here by JS -->
     <div class="jr-galaxy-orbit jr-galaxy-orbit-inner" data-orbit="0">
@@ -1368,112 +1652,65 @@
     </div>
   </div>
 
-  <a class="jr-galaxy-cta" href="#consultation" data-jr-cta>अपनी राशि जानें</a>
-  <p class="jr-galaxy-caption">12 राशियाँ • वैदिक ज्योतिष • पुष्कर की विरासत</p>
+  <a class="jr-galaxy-cta" href="#consultation" data-jr-cta>अपनी कुंडली दिखाएँ</a>
+  <p class="jr-galaxy-caption">12 राशियाँ • नवग्रह • 27 नक्षत्र • वैदिक ज्योतिष</p>
 </section>
-<!-- Gemstones & Spiritual Products -->
-<section class="gemstones" id="gemstones">
+<!-- How it works -->
+<section class="pa-process" id="process">
 <div class="container">
-<h2 class="section-title">रत्न और आध्यात्मिक उत्पाद</h2>
-<p class="section-subtitle">Certified, natural, and abhimantrit – directly from Pushkar.</p>
-<div class="gem-category">
-<h3>मुख्य रत्न</h3>
-<div class="gem-grid">
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Yellow Sapphire gemstone - Pukhraj" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Yellow-Sapphire.png"/>
-<h4>पुखराज</h4>
-<p>Pukhraj</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
+<h2 class="section-title">परामर्श कैसे प्राप्त करें?</h2>
+<p class="section-subtitle">Sirf 3 saral steps mein paayein apni kundli ka sateek vishleshan.</p>
+<div class="pa-steps">
+<div class="pa-step reveal">
+<div class="pa-step-num">1</div>
+<i class="fas fa-user-edit"></i>
+<h4>जन्म विवरण भेजें</h4>
+<p>अपना नाम, जन्म तिथि, जन्म समय और जन्म स्थान फ़ॉर्म या WhatsApp पर भेजें।</p>
 </div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Blue Sapphire gemstone - Neelam" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Blue-Sapphire.webp"/>
-<h4>नीलम</h4>
-<p>Neelam</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
+<div class="pa-step reveal">
+<div class="pa-step-num">2</div>
+<i class="fas fa-chart-pie"></i>
+<h4>कुंडली विश्लेषण</h4>
+<p>ज्योतिषाचार्य आपकी कुंडली, ग्रह दशा और गोचर का गहन अध्ययन करते हैं।</p>
 </div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Emerald gemstone - Panna" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Emerald.png"/>
-<h4>पन्ना</h4>
-<p>Panna</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Ruby gemstone - Manik" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Ruby.png"/>
-<h4>माणिक्य</h4>
-<p>Manik</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Pearl gemstone - Moti" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Pearl.png"/>
-<h4>मोती</h4>
-<p>Moti</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-</div>
-</div>
-<div class="gem-category">
-<h3>किफायती विकल्प और उपरत्न</h3>
-<div class="gem-grid">
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Turquoise gemstone - Firoza" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Turquoise-Firoza.png"/>
-<h4>फ़िरोज़ा</h4>
-<p>Firoza</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Amethyst gemstone - Jamunia" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Amethyst-Jamunia.webp"/>
-<h4>जमुनिया (अमेथिस्ट)</h4>
-<p>Jamunia</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Onyx gemstone - Black Stone" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Onyx-Black-Stone.webp"/>
-<h4>सुलेमानी अकीक</h4>
-<p>Black Stone</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Zircon gemstone - White Stone" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Zircon-White-Stone.png"/>
-<h4>ज़िरकॉन</h4>
-<p>White Stone</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-</div>
-</div>
-<div class="gem-category">
-<h3>आध्यात्मिक वस्तुएँ</h3>
-<div class="gem-grid">
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Rudraksha gemstone - 1 to 14 Mukhi" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/Rudraksha-1-to-14-Mukhi.png"/>
-<h4>रुद्राक्ष</h4>
-<p>1 to 14 Mukhi</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
-<div class="gem-card reveal" data-consultation-card role="link" tabindex="0" aria-label="Free consultation for this gemstone">
-<img alt="Pushkar Abhimantrit gemstone - Certified Rudraksha" class="gem-photo" loading="lazy" onerror="this.style.display='none'" src="https://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/rudrash.webp"/>
-<h4>पुष्कर में अभिमंत्रित उत्पाद</h4>
-<p>Certified Rudraksha</p>
-<span class="gem-label">✦ Abhimantrit ratna</span>
-</div>
+<div class="pa-step reveal">
+<div class="pa-step-num">3</div>
+<i class="fas fa-comments"></i>
+<h4>समाधान और उपाय</h4>
+<p>कॉल या WhatsApp पर सटीक भविष्यवाणी और सरल वैदिक उपाय प्राप्त करें।</p>
 </div>
 </div>
 </div>
 </section>
-<!-- Heritage Section -->
+<!-- About Section -->
 <section class="heritage" id="heritage">
 <div class="container">
-<h2 class="section-title">पुष्कर की 70 से अधिक वर्षों की विरासत</h2>
-<p class="section-subtitle">Since 1952 – Serving devotees with authentic gemstones and Vedic guidance.</p>
+<h2 class="section-title">प्रतीक एस्ट्रोलॉजी के बारे में</h2>
+<p class="section-subtitle">Vedic parampara aur aadhunik samajh ka sangam – aapke jeevan ke har mod par margdarshan.</p>
 <div class="heritage-content">
-<div class="heritage-image">
-<img alt="Jyodik Astro Jyotish Peeth Ki Durlabh Purani Photo" onerror="this.src='https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80'" src="http://skyblue-aardvark-811628.hostingersite.com/wp-content/uploads/2026/10/New-Project-5.png"/>
-<p class="heritage-caption">ज्योदिक रत्न ज्योतिष पीठ की दुर्लभ पुरानी फोटो</p>
+<div class="heritage-image pa-kundli-wrap">
+<svg class="pa-kundli" viewBox="0 0 300 300" role="img" aria-label="Animated Vedic kundli chart">
+  <rect x="10" y="10" width="280" height="280" rx="6" class="k-line"/>
+  <path d="M10 10 L290 290 M290 10 L10 290" class="k-line"/>
+  <path d="M150 10 L290 150 L150 290 L10 150 Z" class="k-line"/>
+  <g class="k-planets" font-size="15" text-anchor="middle">
+    <text x="150" y="85">सू</text><text x="80" y="45">चं</text><text x="220" y="45">मं</text>
+    <text x="45" y="150">बु</text><text x="255" y="150">गु</text><text x="80" y="260">शु</text>
+    <text x="220" y="260">श</text><text x="150" y="225">रा</text><text x="150" y="160">के</text>
+  </g>
+</svg>
+<p class="heritage-caption">वैदिक जन्म कुंडली – आपके जीवन का ब्रह्मांडीय मानचित्र</p>
 </div>
 <div class="heritage-text">
-<h3>ज्योदिक रत्न विद्या पीठ, पुष्कर (गउ घाट)</h3>
-<p>सन् 1952 से पुष्कर (अजमेर) के पावन गौ घाट पर स्थित ज्योदिक विद्या पीठ द्वारा लाखों लोगों को सही ज्योतिषीय परामर्श एवं शुद्ध रत्न प्रदान किए गए हैं।</p>
-<p>हमारे सभी रत्न पुष्कर के विद्वान पंडितों द्वारा आपके नाम और राशि के अनुसार सिद्ध एवं विधिवत अभिमंत्रित किए जाते हैं।</p>
-<p style="color: var(--gold); font-weight: 600;">📍 Near Gau Ghat, Pushkar, Ajmer, Rajasthan</p>
+<h3>प्रतीक एस्ट्रोलॉजी – वैदिक ज्योतिष केंद्र</h3>
+<p>प्रतीक एस्ट्रोलॉजी में हम प्राचीन वैदिक ज्योतिष, पराशर पद्धति और नक्षत्र विज्ञान के आधार पर आपकी जन्म कुंडली का गहन विश्लेषण करते हैं।</p>
+<p>हमारा उद्देश्य डर नहीं, बल्कि सही जानकारी देना है – ताकि आप सही समय पर सही निर्णय ले सकें और सरल, व्यावहारिक उपायों से जीवन में संतुलन ला सकें।</p>
+<div class="pa-stats">
+<div><strong class="pa-count" data-target="12">0</strong><span>राशियाँ</span></div>
+<div><strong class="pa-count" data-target="9">0</strong><span>नवग्रह</span></div>
+<div><strong class="pa-count" data-target="27">0</strong><span>नक्षत्र</span></div>
+<div><strong class="pa-count" data-target="12">0</strong><span>भाव</span></div>
+</div>
 </div>
 </div>
 </div>
@@ -1481,25 +1718,38 @@
 <!-- Trust Badges -->
 <section class="trust-badges">
 <div class="container">
-<h2 class="section-title">ज्योदिक रत्न पर भरोसा क्यों करें?</h2>
-<p class="section-subtitle">Authenticity, certification, and spiritual guidance – all in one place.</p>
+<h2 class="section-title">प्रतीक एस्ट्रोलॉजी पर भरोसा क्यों करें?</h2>
+<p class="section-subtitle">Sateek ganana, imaandaar salah aur poori gopniyata – sab ek hi jagah.</p>
 <div class="badges-grid">
 <div class="badge-card reveal">
-<i class="fas fa-check-circle"></i>
-<h4>100% प्राकृतिक और दुर्लभ अभिमंत्रित रत्न</h4>
-</div>
-<div class="badge-card reveal">
-<i class="fas fa-certificate"></i>
-<h4>सरकारी मान्यता प्राप्त लैब प्रमाणपत्र और क्यूआर सत्यापन</h4>
-</div>
-<div class="badge-card reveal">
 <i class="fas fa-om"></i>
-<h4>पुष्कर के पवित्र घाटों पर सिद्ध और अभिमंत्रित</h4>
+<h4>शुद्ध वैदिक और पराशरी पद्धति</h4>
+</div>
+<div class="badge-card reveal">
+<i class="fas fa-user-shield"></i>
+<h4>100% गोपनीय और निजी परामर्श</h4>
+</div>
+<div class="badge-card reveal">
+<i class="fas fa-hand-holding-heart"></i>
+<h4>सरल, व्यावहारिक और किफायती उपाय</h4>
 </div>
 <div class="badge-card reveal">
 <i class="fas fa-star"></i>
-<h4>निःशुल्क वैदिक ज्योतिष मार्गदर्शन और परामर्श</h4>
+<h4>निःशुल्क प्रारंभिक कुंडली परामर्श</h4>
 </div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="pa-faq" id="faq">
+<div class="container">
+<h2 class="section-title">अक्सर पूछे जाने वाले प्रश्न</h2>
+<p class="section-subtitle">Aapke sawaal, hamare jawaab.</p>
+<div class="pa-faq-list">
+<details class="reveal"><summary>परामर्श के लिए कौन-सी जानकारी चाहिए?</summary><p>सटीक कुंडली के लिए आपका नाम, जन्म तिथि, जन्म का सही समय और जन्म स्थान आवश्यक है।</p></details>
+<details class="reveal"><summary>क्या जन्म समय न पता हो तो भी परामर्श संभव है?</summary><p>हाँ, प्रश्न कुंडली या हस्त रेखा के माध्यम से भी मार्गदर्शन दिया जा सकता है।</p></details>
+<details class="reveal"><summary>परामर्श कैसे मिलता है?</summary><p>फ़ॉर्म भरने के बाद हमारे ज्योतिषाचार्य आपसे WhatsApp या फ़ोन कॉल पर संपर्क करते हैं।</p></details>
+<details class="reveal"><summary>क्या मेरी जानकारी गोपनीय रहेगी?</summary><p>बिल्कुल। आपकी जन्म जानकारी और प्रश्न पूरी तरह गोपनीय रखे जाते हैं।</p></details>
 </div>
 </div>
 </section>
@@ -1507,9 +1757,37 @@
 <section class="lead-form" id="consultation">
 <div class="container">
 <div class="form-container">
-<h2>निःशुल्क राशि और रत्न परामर्श प्राप्त करें</h2>
-<p>Fill the form and our Pushkar-based astrologer will connect with you on WhatsApp.</p>
-                [fluentform id="3"]
+<h2>निःशुल्क कुंडली परामर्श प्राप्त करें</h2>
+<p>Apna janm vivaran bharein – hamare jyotishacharya aapse WhatsApp par sampark karenge.</p>
+<form class="pa-form" id="pa-kundli-form" novalidate>
+<div class="form-row">
+<div class="form-group">
+<label for="pa-name">नाम / Full Name <span class="pa-req">*</span></label>
+<div class="pa-input"><i class="fas fa-user"></i><input type="text" id="pa-name" name="full_name" placeholder="अपना पूरा नाम लिखें" autocomplete="name" required minlength="2" maxlength="60"></div>
+<small class="pa-error" aria-live="polite"></small>
+</div>
+<div class="form-group">
+<label for="pa-mobile">मोबाइल नंबर / Mobile Number <span class="pa-req">*</span></label>
+<div class="pa-input"><i class="fas fa-phone-alt"></i><input type="tel" id="pa-mobile" name="mobile" placeholder="10 अंकों का मोबाइल नंबर" autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required></div>
+<small class="pa-error" aria-live="polite"></small>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="pa-dob">जन्म तिथि / Date of Birth <span class="pa-req">*</span></label>
+<div class="pa-input"><i class="fas fa-calendar-alt"></i><input type="date" id="pa-dob" name="date_of_birth" required></div>
+<small class="pa-error" aria-live="polite"></small>
+</div>
+<div class="form-group">
+<label for="pa-city">शहर / City Name <span class="pa-req">*</span></label>
+<div class="pa-input"><i class="fas fa-map-marker-alt"></i><input type="text" id="pa-city" name="city" placeholder="जन्म स्थान / शहर का नाम" autocomplete="address-level2" required minlength="2" maxlength="50"></div>
+<small class="pa-error" aria-live="polite"></small>
+</div>
+</div>
+<button type="submit" class="btn btn-gold form-submit"><i class="fas fa-star"></i> निःशुल्क कुंडली परामर्श पाएँ</button>
+<p class="pa-form-note"><i class="fas fa-lock"></i> आपकी जानकारी 100% गोपनीय रखी जाएगी।</p>
+<div class="pa-form-success" role="status" hidden><i class="fas fa-check-circle"></i> धन्यवाद! आपका विवरण WhatsApp पर भेजा जा रहा है – हमारे ज्योतिषाचार्य जल्द ही आपसे संपर्क करेंगे।</div>
+</form>
             </div>
 </div>
 </section>
@@ -1518,41 +1796,43 @@
 <div class="container">
 <div class="footer-grid">
 <div class="footer-brand">
-<h3>ज्योदिक रत्न</h3>
-<p>Since 1952 – Pushkar's trusted gemstone and astrology center.</p>
-<p><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> Near Gau Ghat, Pushkar, Ajmer, Rajasthan - 305022</p>
-<p><i class="fas fa-envelope" style="color: var(--gold);"></i> Support@jyodikratna.com</p>
+<h3>प्रतीक एस्ट्रोलॉजी</h3>
+<p>Vedic Jyotish, Kundli Vishleshan, Vastu aur Grah Dosh Nivaran ke liye aapka vishwasniya sathi.</p>
+<p><i class="fas fa-envelope" style="color: var(--gold);"></i> om@astrology.com</p>
+<p><i class="fas fa-phone" style="color: var(--gold);"></i> <a href="tel:0987654321">0987654321</a></p>
 </div>
 <div class="footer-links">
 <h4>Quick Links</h4>
 <ul>
 <li><a href="https://skyblue-aardvark-811628.hostingersite.com/policy/">Privacy Policy</a></li>
 <li><a href="https://skyblue-aardvark-811628.hostingersite.com/terms-and-conditions/">Terms of Service</a></li>
+<li><a href="#faq">FAQ</a></li>
 </ul>
 </div>
 <div class="footer-links">
-<h4>Important Link</h4>
+<h4>Our Services</h4>
 <ul>
-<li><a href="#consultation">Free Astro Consultation</a></li>
-<li><a href="#shop-rashi">Shop By Rashi</a></li>
-<li><a href="#gemstones">Gemstones &amp; Upratna</a></li>
-<li><a href="#heritage">Pushkar Legacy</a></li>
+<li><a href="#services">Janam Kundli</a></li>
+<li><a href="#services">Kundli Milan</a></li>
+<li><a href="#services">Grah Dosh Nivaran</a></li>
+<li><a href="#services">Vastu &amp; Numerology</a></li>
 </ul>
 </div>
 <div class="footer-links">
 <h4>Contact Us</h4>
 <div class="footer-social">
-<a aria-label="WhatsApp" href="https://wa.me/918875508572" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a aria-label="WhatsApp" href="https://wa.me/910987654321" target="_blank"><i class="fab fa-whatsapp"></i></a>
 <a aria-label="Facebook" href="#"><i class="fab fa-facebook-f"></i></a>
 <a aria-label="Instagram" href="#"><i class="fab fa-instagram"></i></a>
 </div>
 </div>
 </div>
 <div class="footer-bottom">
-<p>© 2025 Jyodik Ratna. All rights reserved. | Made with ❤️ in Pushkar</p>
+<p>© 2025 Pratik Astrology. All rights reserved. | ज्योतिषीय परामर्श मार्गदर्शन हेतु है।</p>
 </div>
 </div>
 </footer>
+<a class="pa-float-wa" href="https://wa.me/910987654321" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 <!-- JavaScript -->
 <script>
         // Mobile Menu Toggle
@@ -1795,6 +2075,144 @@
   /* ---------- Start all animations on the same frame so that the
      counter-rotation of badges stays perfectly in sync with their orbit ---------- */
   requestAnimationFrame(function () { root.classList.add('jr-galaxy-ready'); });
+})();
+</script>
+<script id="pa-astro-js">
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hero starfield */
+  var box = document.querySelector('.pa-hero-stars');
+  if (box) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 90; i++) {
+      var st = document.createElement('i');
+      st.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (Math.random() * 100).toFixed(1) +
+        '%;--s:' + (1 + Math.random() * 2).toFixed(1) + 'px;--t:' + (2 + Math.random() * 4).toFixed(1) +
+        's;--d:-' + (Math.random() * 5).toFixed(1) + 's';
+      frag.appendChild(st);
+    }
+    box.appendChild(frag);
+  }
+
+  /* Hero zodiac wheel: spokes + glyphs */
+  var NS = 'http://www.w3.org/2000/svg';
+  var spokes = document.querySelector('.pa-wheel-spokes');
+  var signs = document.querySelector('.pa-wheel-signs');
+  var glyphs = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  if (spokes && signs) {
+    for (var k = 0; k < 12; k++) {
+      var a = (k * 30 - 90) * Math.PI / 180, b = (k * 30 - 75) * Math.PI / 180;
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', 200 + 70 * Math.cos(a)); ln.setAttribute('y1', 200 + 70 * Math.sin(a));
+      ln.setAttribute('x2', 200 + 190 * Math.cos(a)); ln.setAttribute('y2', 200 + 190 * Math.sin(a));
+      ln.setAttribute('stroke', 'currentColor'); ln.setAttribute('stroke-width', '1');
+      spokes.appendChild(ln);
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', 200 + 170 * Math.cos(b)); t.setAttribute('y', 209 + 170 * Math.sin(b));
+      t.textContent = glyphs[k] + '︎';
+      signs.appendChild(t);
+    }
+  }
+
+  /* Rotating hero word */
+  var rot = document.querySelector('.pa-rotator');
+  var words = ['भविष्य', 'करियर', 'विवाह योग', 'धन योग', 'भाग्य'];
+  if (rot && !reduce) {
+    var w = 0;
+    setInterval(function () {
+      rot.classList.add('is-out');
+      setTimeout(function () { w = (w + 1) % words.length; rot.textContent = words[w]; rot.classList.remove('is-out'); }, 350);
+    }, 2600);
+  }
+
+  /* Kundli draw + counters when visible */
+  function countUp(el) {
+    var target = +el.getAttribute('data-target'), start = null, dur = 1400;
+    if (reduce) { el.textContent = target; return; }
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var kundli = document.querySelector('.pa-kundli');
+  var counts = document.querySelectorAll('.pa-count');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        if (e.target === kundli) kundli.classList.add('is-drawn'); else countUp(e.target);
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.3 });
+    if (kundli) io.observe(kundli);
+    counts.forEach(function (c) { io.observe(c); });
+  } else {
+    if (kundli) kundli.classList.add('is-drawn');
+    counts.forEach(function (c) { c.textContent = c.getAttribute('data-target'); });
+  }
+
+  /* Consultation form: validate, then send details to WhatsApp */
+  var WHATSAPP_NUMBER = '910987654321'; /* replace with the real number (country code + number) */
+  var form = document.getElementById('pa-kundli-form');
+  if (form) {
+    var dob = form.querySelector('#pa-dob');
+    dob.max = new Date().toISOString().split('T')[0];
+    dob.min = '1900-01-01';
+    var mobile = form.querySelector('#pa-mobile');
+    mobile.addEventListener('input', function () { mobile.value = mobile.value.replace(/\D/g, '').slice(0, 10); });
+
+    var rules = {
+      full_name: function (v) { return v.length >= 2 ? '' : 'कृपया अपना पूरा नाम लिखें।'; },
+      mobile: function (v) { return /^[6-9]\d{9}$/.test(v) ? '' : 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें।'; },
+      date_of_birth: function (v) { return v && v <= dob.max && v >= dob.min ? '' : 'कृपया सही जन्म तिथि चुनें।'; },
+      city: function (v) { return v.length >= 2 ? '' : 'कृपया शहर का नाम लिखें।'; }
+    };
+    function check(input) {
+      var msg = rules[input.name](input.value.trim());
+      var group = input.closest('.form-group');
+      group.classList.toggle('has-error', !!msg);
+      group.querySelector('.pa-error').textContent = msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+    var inputs = form.querySelectorAll('input[name]');
+    inputs.forEach(function (inp) {
+      inp.addEventListener('blur', function () { if (inp.value) check(inp); });
+      inp.addEventListener('input', function () { if (inp.closest('.form-group').classList.contains('has-error')) check(inp); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      inputs.forEach(function (inp) { if (!check(inp) && !firstBad) firstBad = inp; });
+      if (firstBad) { firstBad.focus(); return; }
+      var d = dob.value.split('-');
+      var msg = '🔯 *Free Kundli Consultation – Pratik Astrology*\n\n' +
+        '👤 Name: ' + form.full_name.value.trim() + '\n' +
+        '📱 Mobile: ' + form.mobile.value.trim() + '\n' +
+        '📅 Date of Birth: ' + d[2] + '/' + d[1] + '/' + d[0] + '\n' +
+        '📍 City: ' + form.city.value.trim();
+      form.querySelector('.pa-form-success').hidden = false;
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+      form.reset();
+    });
+  }
+
+  /* Subtle parallax on hero planets */
+  var hero = document.querySelector('.hero');
+  var planets = document.querySelectorAll('.pa-planet');
+  if (hero && !reduce && window.matchMedia('(pointer:fine)').matches) {
+    hero.addEventListener('mousemove', function (ev) {
+      var r = hero.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      planets.forEach(function (p, idx) { p.style.translate = (x * (idx ? -30 : 24)) + 'px ' + (y * (idx ? -30 : 24)) + 'px'; });
+    });
+  }
 })();
 </script>
 </body>
