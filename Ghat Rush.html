@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghat Rush</title>
+<meta name="claude:search" content="A 3D car racing game for phones and desktop. Race three rivals across four winding roads, from city to desert, hills and neon night, using touch buttons, keyboard or a gamepad.">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{margin:0;height:100%;overflow:hidden;background:#14213d;color:#fff;font-family:'Russo One',Impact,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0}
+#hud{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-between;padding:12px 16px;text-shadow:0 2px 4px #000a;font-size:18px;pointer-events:none}
+#hud[hidden]{display:none}
+#bar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 44px);left:16px;right:16px;height:6px;background:#0006;border-radius:3px}
+#fill,#nos{display:block;height:100%;width:0;background:#ffb703;border-radius:3px}
+#nosbox{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:16px;width:100px;height:6px;background:#0006}
+#nos{background:#3ee6ff}
+.pad{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;gap:12px;align-items:flex-end}
+.pad button{width:68px;height:68px;border-radius:50%;border:3px solid #fff9;background:#14213d99;color:#fff;font:22px 'Russo One',sans-serif;touch-action:none}
+.pad button.on{background:#ffb703;color:#14213d}
+#L{left:14px}#R{right:14px}
+#R button{width:60px;height:60px;font-size:13px}
+#R [data-k=gas]{width:80px;height:80px;background:#d62828cc}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#14213dd9;padding:16px;text-align:center;overflow:auto}
+h1{font-size:clamp(38px,11vw,72px);margin:0;color:#ffb703;transform:skew(-8deg)}
+p{margin:4px 0;font-family:system-ui,sans-serif;max-width:340px}
+#levels{display:grid;gap:8px;width:min(320px,90vw)}
+#levels button{font:17px 'Russo One',sans-serif;padding:13px;border:0;border-left:10px solid #d62828;background:#fff;color:#14213d;text-align:left}
+#levels button:disabled{opacity:.4}
+#count{position:fixed;top:32%;width:100%;text-align:center;font-size:90px;pointer-events:none;text-shadow:0 4px 12px #000}
+</style>
+</head>
+<body>
+<div id="hud" hidden><span id="pos"></span><span id="spd"></span><span id="quit" style="pointer-events:auto">Menu</span></div>
+<div id="bar"><i id="fill"></i></div><div id="nosbox"><i id="nos"></i></div>
+<div class="pad" id="L"><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button></div>
+<div class="pad" id="R"><button data-k="brake">Brake</button><button data-k="nitro">Nitro</button><button data-k="gas">Gas</button></div>
+<div id="count"></div>
+<div id="menu"><h1>Ghat Rush</h1><p id="msg">Finish first to unlock the next road. Hold Gas, steer through the bends.</p><div id="levels"></div><p>Keyboard: arrows and space. Gamepads work too.</p></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LV=[
+{n:'1. City morning',len:1200,a:14,f:.010,v:42,sky:0x8ecae6,g:0x6a994e,road:0x444b55,kind:'tower'},
+{n:'2. Thar desert',len:1500,a:24,f:.012,v:46,sky:0xffc977,g:0xd9a15b,road:0x5c5049,kind:'cactus'},
+{n:'3. Hill ghats',len:1800,a:30,f:.015,v:49,sky:0xb8d8d0,g:0x2d6a4f,road:0x3b4248,kind:'tree'},
+{n:'4. Neon night',len:2200,a:36,f:.016,v:53,sky:0x0b1026,g:0x1b1f3b,road:0x23263a,kind:'neon'}];
+let open=1;try{open=+localStorage.getItem('ghat-open')||1}catch(e){}
+
+const ren=new THREE.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(65,1,.1,600);
+function size(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+scene.add(new THREE.HemisphereLight(0xffffff,0x445566,.9));
+const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(5,10,4);scene.add(sun);
+const mat=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
+const box=(w,h,d,c,x=0,y=0,z=0,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);p&&p.add(m);return m};
+
+function car(color){
+  const g=new THREE.Group();
+  box(2,.6,4,color,0,.7,0,g);box(1.6,.55,1.8,0x1d3557,0,1.25,.3,g);box(2.1,.12,.5,color,0,1.25,1.9,g);
+  for(const x of[-1.05,1.05])for(const z of[-1.3,1.3])box(.4,.8,.8,0x111111,x,.4,z,g);
+  for(const x of[-.6,.6])box(.4,.18,.1,0xff2222,x,.75,2.01,g);
+  scene.add(g);return g;
+}
+const me=car(0xd62828),rivals=[0xffb703,0x3ee6ff,0xf1f1f1].map(car);
+
+const N=110,STEP=3;
+function ribbon(l,r,y,c){
+  const geo=new THREE.BufferGeometry(),p=new Float32Array(N*6),ix=[];
+  for(let i=0;i<N-1;i++){const k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}
+  geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setIndex(ix);
+  geo.computeVertexNormals();
+  const n=geo.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,1,0);
+  const m=new THREE.Mesh(geo,mat(c));m.frustumCulled=false;scene.add(m);return{m,l,r,y};
+}
+const road=ribbon(-8,8,0,0x444444),edges=[ribbon(-8.8,-8,.02,0xd62828),ribbon(8,8.8,.02,0xffffff)];
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),mat(0));ground.rotation.x=-Math.PI/2;ground.position.y=-.1;scene.add(ground);
+const dashes=Array.from({length:50},()=>box(.3,.05,3,0xffffff,0,.04,0,scene));
+const finish=new THREE.Group();scene.add(finish);
+for(let i=0;i<16;i++)for(let j=0;j<2;j++)box(1,.06,1,(i+j)%2?0x000000:0xffffff,i-7.5,.06,j,finish);
+for(const x of[-9,9])box(.5,8,.5,0xffffff,x,4,0,finish);box(19,1.5,.4,0xffb703,0,8,0,finish);
+
+let props=[];
+function makeProp(k){
+  const g=new THREE.Group();
+  if(k==='tower'){const h=5+Math.random()*14;box(4,h,4,[0xe76f51,0xf4a261,0xe9ecef][Math.random()*3|0],0,h/2,0,g);for(let y=2;y<h-1;y+=3)box(4.1,.8,4.1,0x1d3557,0,y,0,g)}
+  else if(k==='cactus'){box(.9,5,.9,0x386641,0,2.5,0,g);box(2.6,.6,.6,0x386641,0,2.6,0,g);box(.6,2,.6,0x386641,1.2,3.5,0,g);box(.6,1.5,.6,0x386641,-1.2,3.3,0,g)}
+  else if(k==='tree'){box(.8,2,.8,0x6f4518,0,1,0,g);const c=new THREE.Mesh(new THREE.ConeGeometry(2.6,7,7),mat(0x1b4332));c.position.y=5;g.add(c)}
+  else{const c=[0xff3ea5,0x3ee6ff,0xffd60a][Math.random()*3|0];box(.3,7,.3,0x444466,0,3.5,0,g);const s=box(3,1.4,.3,c,0,7,0,g);s.material=new THREE.MeshBasicMaterial({color:c})}
+  scene.add(g);return g;
+}
+
+const key={},pad={};
+let L,s,v,px,nitro,t,state='menu',foes=[],shake={x:0},level=0;
+const curve=d=>L.a*Math.sin(d*L.f)+L.a*.4*Math.sin(d*L.f*2.3);
+
+function load(i){
+  level=i;L=LV[i];s=0;v=0;px=-2;nitro=1;t=0;
+  scene.background=new THREE.Color(L.sky);scene.fog=new THREE.Fog(L.sky,80,300);
+  ground.material.color.set(L.g);road.m.material.color.set(L.road);
+  props.forEach(p=>scene.remove(p.g));
+  props=Array.from({length:44},(_,k)=>({g:makeProp(L.kind),d:k*7,x:(k%2?1:-1)*(13+Math.random()*16)}));
+  foes=rivals.map((m,k)=>({m,s:8+k*7,x:[2.5,-4,4.5][k],v:0,top:L.v+k*2.5}));
+}
+function start(i){
+  load(i);$('menu').style.display='none';$('hud').hidden=false;state='count';
+  const c=$('count'),tl=gsap.timeline();
+  gsap.killTweensOf(c);
+  ['3','2','1','Go!'].forEach(x=>tl.call(()=>c.textContent=x).fromTo(c,{scale:2,opacity:0},{scale:1,opacity:1,duration:.4}).to(c,{opacity:0,duration:.3},'+=.15'));
+  tl.call(()=>state='race',null,2.55);
+  start.tl=tl;
+}
+function menu(text){
+  state='menu';start.tl&&start.tl.kill();$('count').textContent='';
+  $('hud').hidden=true;$('menu').style.display='flex';if(text)$('msg').textContent=text;
+  $('levels').innerHTML='';
+  LV.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l.n+(i<open?'':' (locked)');b.disabled=i>=open;b.onclick=()=>start(i);$('levels').append(b)});
+  gsap.from('#levels button',{x:-40,duration:.4,stagger:.07});
+}
+function end(place){
+  if(place===1){open=Math.max(open,Math.min(4,level+2));try{localStorage.setItem('ghat-open',open)}catch(e){}}
+  state='done';
+  gsap.delayedCall(1.5,()=>state==='done'&&menu(place===1?(level===3?'You won all four roads in '+t.toFixed(1)+' s. Champion!':'You won in '+t.toFixed(1)+' s. Next road unlocked.'):'You finished '+place+' of 4. Use Nitro on straights and try again.'));
+  $('count').textContent=place===1?'Winner!':'P'+place;gsap.fromTo('#count',{scale:.3,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out'});
+}
+
+const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'gas',ArrowDown:'brake',' ':'nitro'};
+addEventListener('keydown',e=>{if(map[e.key]){key[map[e.key]]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{if(map[e.key])key[map[e.key]]=0});
+document.querySelectorAll('.pad button').forEach(b=>{
+  const set=on=>{key[b.dataset.k]=on;b.classList.toggle('on',!!on)};
+  b.onpointerdown=e=>{e.preventDefault();set(1)};
+  b.onpointerup=b.onpointercancel=b.onpointerleave=()=>set(0);
+  b.oncontextmenu=e=>e.preventDefault();
+});
+addEventListener('blur',()=>{for(const k in key)key[k]=0});
+$('quit').onclick=()=>menu('Pick a road to race.');
+function gamepad(){
+  const g=[...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean);
+  const b=i=>g&&g.buttons[i]&&g.buttons[i].pressed;
+  pad.left=g&&(g.axes[0]<-.25||b(14));pad.right=g&&(g.axes[0]>.25||b(15));
+  pad.gas=b(7)||b(0);pad.brake=b(6)||b(1);pad.nitro=b(2)||b(5);
+}
+
+function update(dt){
+  gamepad();
+  const k=n=>key[n]||pad[n];
+  if(state==='race'){
+    t+=dt;
+    const boost=k('nitro')&&nitro>.02&&k('gas');
+    nitro=Math.max(0,Math.min(1,nitro+(boost?-.4:.07)*dt));
+    const max=boost?80:60;
+    v+=(k('brake')?-55:k('gas')?(boost?40:24):-14)*dt;
+    if(v>max)v=Math.max(max,v-30*dt);
+    v=Math.max(0,v);
+    const bend=(curve(s+6)-2*curve(s)+curve(s-6))/36;
+    px+=((k('right')?1:0)-(k('left')?1:0))*18*Math.min(1,v/20)*dt-bend*v*v*.45*dt;
+    px=Math.max(-13,Math.min(13,px));
+    if(Math.abs(px)>7.5&&v>25)v-=45*dt;
+    s+=v*dt;
+  }else if(state==='done'){v*=1-dt;s+=v*dt}
+  if(state==='race'||state==='done')for(const f of foes){
+    f.v=Math.min(f.top,f.v+22*dt);f.s+=f.v*dt;
+    if(state==='race'&&Math.abs(f.s-s)<3.8&&Math.abs(f.x-px)<2.1){
+      v*=.6;px+=px<f.x?-1.5:1.5;f.s+=2;
+      gsap.fromTo(shake,{x:.8},{x:0,duration:.6,ease:'elastic.out(1,.2)'});
+      navigator.vibrate&&navigator.vibrate(60);
+    }
+  }
+  if(state==='race'&&s>=L.len)end(1+foes.filter(f=>f.s>s).length);
+}
+
+function draw(){
+  const c0=curve(s),X=d=>curve(s+d)-c0;
+  for(const r of[road,...edges]){
+    const a=r.m.geometry.attributes.position;
+    for(let i=0;i<N;i++){const d=i*STEP-15,x=X(d);a.setXYZ(i*2,x+r.l,r.y,-d);a.setXYZ(i*2+1,x+r.r,r.y,-d)}
+    a.needsUpdate=true;
+  }
+  dashes.forEach((m,i)=>{const d=i*6-(s%6)-12;m.position.set(X(d),.04,-d);m.rotation.y=-Math.atan((X(d+2)-X(d-2))/4)});
+  for(const p of props){while(p.d<s-15)p.d+=308;const d=p.d-s;p.g.position.set(X(d)+p.x,0,-d)}
+  const fd=L.len-s;finish.visible=fd<290;finish.position.set(X(fd),0,-fd);
+  const steer=(key.right||pad.right?1:0)-(key.left||pad.left?1:0);
+  me.position.set(px,0,0);me.rotation.set(0,-Math.atan((X(4)-X(-4))/8)-steer*.15,steer*.04);
+  for(const f of foes){const d=f.s-s;f.m.visible=d>-7&&d<280;f.m.position.set(X(d)+f.x,0,-d);f.m.rotation.y=-Math.atan((X(d+3)-X(d-3))/6)}
+  const tall=cam.aspect<1;
+  cam.position.set(px*.8+shake.x,tall?6.5:5,tall?13:10);
+  cam.lookAt(px*.5+X(30)*.5,1,-18);
+  cam.fov+=((tall?72:60)+Math.max(0,v-60)*.6-cam.fov)*.1;cam.updateProjectionMatrix();
+  $('pos').textContent='P'+(1+foes.filter(f=>f.s>s).length)+' / 4';
+  $('spd').textContent=Math.round(v*3.6)+' km/h';
+  $('fill').style.width=Math.min(100,s/L.len*100)+'%';$('nos').style.width=nitro*100+'%';
+  ren.render(scene,cam);
+}
+let last=performance.now();
+load(0);menu();
+ren.setAnimationLoop(now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;update(dt);draw()});
+</script>
+</body>
+</html>
